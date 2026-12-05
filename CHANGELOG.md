@@ -738,3 +738,6 @@ bottom.
 
 ## 2026-11-25 — claude/rsoc-benefits-links
 - Benefits phase 2 — partner links + loans event vocabulary
+
+## 2026-12-05 — claude/iq-engine-formats
+- engine: text5 format, step.art stimulus image, option tone
