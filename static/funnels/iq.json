@@ -1,0 +1,2798 @@
+{
+  "slug": "iq",
+  "funnel_id": "iq",
+  "locale": "en",
+  "theme": "brain",
+  "stripe_mode": "test",
+  "track_timing": true,
+  "result_module": "/static/js/result_iq.js",
+  "result_css": "/static/css/result_iq.css",
+  "meta": {
+    "title": "IQ Test — Mazzin",
+    "og_image": "/static/galleries/iq/og.webp"
+  },
+  "intro": {
+    "kicker": "IQ TEST",
+    "image": "/static/galleries/iq/iq_intro.webp",
+    "headline": "How smart are you, really?",
+    "sub": "30 questions on patterns, numbers, logic and memory. Your IQ score and cognitive profile at the end.",
+    "chips": [
+      "5 MINUTES",
+      "NO SIGN-UP",
+      "NO SUBSCRIPTION",
+      "INSTANT RESULT"
+    ],
+    "cta": "Start My IQ Test",
+    "foot": "First, memorize this word: Cognitive. You will be asked about it during the quiz.",
+    "foot_note": "For entertainment and educational purposes."
+  },
+  "swipe": {
+    "pairs_count": 38,
+    "headline": "IQ Test",
+    "subtext": "36 questions. No sign-up.",
+    "subtext_accent": "No sign-up.",
+    "hint": "Pick the answer that fits.",
+    "label_mode": "check",
+    "round_pill": true,
+    "analyzing_fade_to": "#F4F1EA",
+    "steps": [
+      {
+        "id": "q01",
+        "kicker": "QUESTION · 1/36",
+        "question": "A farmer has 15 sheep. All but 8 die. How many are left?",
+        "format": "text5",
+        "shuffle": false,
+        "letters": true,
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q01_1",
+                "label": "7",
+                "tags": [
+                  "vrb_miss"
+                ]
+              },
+              {
+                "id": "q01_2",
+                "label": "8",
+                "tags": [
+                  "vrb_hit"
+                ]
+              },
+              {
+                "id": "q01_3",
+                "label": "15",
+                "tags": [
+                  "vrb_miss"
+                ]
+              },
+              {
+                "id": "q01_4",
+                "label": "0",
+                "tags": [
+                  "vrb_miss"
+                ]
+              },
+              {
+                "id": "q01_5",
+                "label": "3",
+                "tags": [
+                  "vrb_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q02",
+        "kicker": "QUESTION · 2/36",
+        "question": "You pass the person in 2nd place. What place are you?",
+        "format": "text5",
+        "shuffle": false,
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q02_1",
+                "label": "1st",
+                "tags": [
+                  "warm"
+                ]
+              },
+              {
+                "id": "q02_2",
+                "label": "2nd",
+                "tags": [
+                  "warm"
+                ]
+              },
+              {
+                "id": "q02_3",
+                "label": "3rd",
+                "tags": [
+                  "warm"
+                ]
+              },
+              {
+                "id": "q02_4",
+                "label": "4th",
+                "tags": [
+                  "warm"
+                ]
+              },
+              {
+                "id": "q02_5",
+                "label": "5th",
+                "tags": [
+                  "warm"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q03",
+        "kicker": "QUESTION · 3/36",
+        "question": "How many corners does a cube have?",
+        "format": "text5",
+        "shuffle": false,
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q03_1",
+                "label": "6",
+                "tags": [
+                  "warm"
+                ]
+              },
+              {
+                "id": "q03_2",
+                "label": "4",
+                "tags": [
+                  "warm"
+                ]
+              },
+              {
+                "id": "q03_3",
+                "label": "8",
+                "tags": [
+                  "warm"
+                ]
+              },
+              {
+                "id": "q03_4",
+                "label": "5",
+                "tags": [
+                  "warm"
+                ]
+              },
+              {
+                "id": "q03_5",
+                "label": "12",
+                "tags": [
+                  "warm"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q04",
+        "kicker": "QUESTION · 4/36",
+        "question": "I prefer learning through hands-on experience",
+        "format": "text5",
+        "shuffle": false,
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q04_1",
+                "label": "Strongly Agree",
+                "tone": "pos",
+                "tags": [
+                  "lik_hands",
+                  "lik_pos"
+                ]
+              },
+              {
+                "id": "q04_2",
+                "label": "Agree",
+                "tone": "pos",
+                "tags": [
+                  "lik_hands",
+                  "lik_pos"
+                ]
+              },
+              {
+                "id": "q04_3",
+                "label": "Neutral",
+                "tone": "mid",
+                "tags": [
+                  "lik_hands",
+                  "lik_mid"
+                ]
+              },
+              {
+                "id": "q04_4",
+                "label": "Disagree",
+                "tone": "neg",
+                "tags": [
+                  "lik_hands",
+                  "lik_neg"
+                ]
+              },
+              {
+                "id": "q04_5",
+                "label": "Strongly Disagree",
+                "tone": "neg",
+                "tags": [
+                  "lik_hands",
+                  "lik_neg"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q05",
+        "kicker": "QUESTION · 5/36",
+        "question": "What number comes next? 2, 4, 8, 16, __",
+        "format": "text5",
+        "shuffle": false,
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q05_1",
+                "label": "20",
+                "tags": [
+                  "num_miss"
+                ]
+              },
+              {
+                "id": "q05_2",
+                "label": "24",
+                "tags": [
+                  "num_miss"
+                ]
+              },
+              {
+                "id": "q05_3",
+                "label": "30",
+                "tags": [
+                  "num_miss"
+                ]
+              },
+              {
+                "id": "q05_4",
+                "label": "32",
+                "tags": [
+                  "num_hit"
+                ]
+              },
+              {
+                "id": "q05_5",
+                "label": "36",
+                "tags": [
+                  "num_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q06",
+        "kicker": "QUESTION · 6/36",
+        "question": "What number is missing? 3, 6, 9, 12, __, 18",
+        "format": "text5",
+        "shuffle": false,
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q06_1",
+                "label": "13",
+                "tags": [
+                  "num_miss"
+                ]
+              },
+              {
+                "id": "q06_2",
+                "label": "14",
+                "tags": [
+                  "num_miss"
+                ]
+              },
+              {
+                "id": "q06_3",
+                "label": "15",
+                "tags": [
+                  "num_hit"
+                ]
+              },
+              {
+                "id": "q06_4",
+                "label": "16",
+                "tags": [
+                  "num_miss"
+                ]
+              },
+              {
+                "id": "q06_5",
+                "label": "17",
+                "tags": [
+                  "num_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q07",
+        "kicker": "QUESTION · 7/36",
+        "question": "What was the 2nd digit?",
+        "format": "text5",
+        "shuffle": false,
+        "letters": true,
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q07_1",
+                "label": "2",
+                "tags": [
+                  "mem_miss"
+                ]
+              },
+              {
+                "id": "q07_2",
+                "label": "3",
+                "tags": [
+                  "mem_hit"
+                ]
+              },
+              {
+                "id": "q07_3",
+                "label": "5",
+                "tags": [
+                  "mem_miss"
+                ]
+              },
+              {
+                "id": "q07_4",
+                "label": "7",
+                "tags": [
+                  "mem_miss"
+                ]
+              },
+              {
+                "id": "q07_5",
+                "label": "8",
+                "tags": [
+                  "mem_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q08",
+        "kicker": "QUESTION · 8/36",
+        "question": "What was the 3rd digit?",
+        "format": "text5",
+        "shuffle": false,
+        "letters": true,
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q08_1",
+                "label": "1",
+                "tags": [
+                  "mem_miss"
+                ]
+              },
+              {
+                "id": "q08_2",
+                "label": "2",
+                "tags": [
+                  "mem_hit"
+                ]
+              },
+              {
+                "id": "q08_3",
+                "label": "4",
+                "tags": [
+                  "mem_miss"
+                ]
+              },
+              {
+                "id": "q08_4",
+                "label": "6",
+                "tags": [
+                  "mem_miss"
+                ]
+              },
+              {
+                "id": "q08_5",
+                "label": "9",
+                "tags": [
+                  "mem_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q09",
+        "kicker": "QUESTION · 9/36",
+        "question": "What was the 4th digit?",
+        "format": "text5",
+        "shuffle": false,
+        "letters": true,
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q09_1",
+                "label": "1",
+                "tags": [
+                  "mem_hit"
+                ]
+              },
+              {
+                "id": "q09_2",
+                "label": "3",
+                "tags": [
+                  "mem_miss"
+                ]
+              },
+              {
+                "id": "q09_3",
+                "label": "5",
+                "tags": [
+                  "mem_miss"
+                ]
+              },
+              {
+                "id": "q09_4",
+                "label": "7",
+                "tags": [
+                  "mem_miss"
+                ]
+              },
+              {
+                "id": "q09_5",
+                "label": "8",
+                "tags": [
+                  "mem_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q10",
+        "kicker": "QUESTION · 10/36",
+        "question": "I easily visualize 3D objects in my mind",
+        "format": "text5",
+        "shuffle": false,
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q10_1",
+                "label": "Strongly Agree",
+                "tone": "pos",
+                "tags": [
+                  "lik_3d",
+                  "lik_pos"
+                ]
+              },
+              {
+                "id": "q10_2",
+                "label": "Agree",
+                "tone": "pos",
+                "tags": [
+                  "lik_3d",
+                  "lik_pos"
+                ]
+              },
+              {
+                "id": "q10_3",
+                "label": "Neutral",
+                "tone": "mid",
+                "tags": [
+                  "lik_3d",
+                  "lik_mid"
+                ]
+              },
+              {
+                "id": "q10_4",
+                "label": "Disagree",
+                "tone": "neg",
+                "tags": [
+                  "lik_3d",
+                  "lik_neg"
+                ]
+              },
+              {
+                "id": "q10_5",
+                "label": "Strongly Disagree",
+                "tone": "neg",
+                "tags": [
+                  "lik_3d",
+                  "lik_neg"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q11",
+        "kicker": "QUESTION · 11/36",
+        "question": "Which piece completes the pattern?",
+        "format": "grid6",
+        "shuffle": true,
+        "art": {
+          "img": "/static/galleries/iq/v01_art.webp",
+          "alt": "A pattern with one piece missing"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q11_o1",
+                "img": "/static/galleries/iq/v01_o1.webp",
+                "label": "Piece 1",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q11_o2",
+                "img": "/static/galleries/iq/v01_o2.webp",
+                "label": "Piece 2",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q11_o3",
+                "img": "/static/galleries/iq/v01_o3.webp",
+                "label": "Piece 3",
+                "tags": [
+                  "pat_hit"
+                ]
+              },
+              {
+                "id": "q11_o4",
+                "img": "/static/galleries/iq/v01_o4.webp",
+                "label": "Piece 4",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q11_o5",
+                "img": "/static/galleries/iq/v01_o5.webp",
+                "label": "Piece 5",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q11_o6",
+                "img": "/static/galleries/iq/v01_o6.webp",
+                "label": "Piece 6",
+                "tags": [
+                  "pat_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q12",
+        "kicker": "QUESTION · 12/36",
+        "question": "Which piece completes the pattern?",
+        "format": "grid6",
+        "shuffle": true,
+        "art": {
+          "img": "/static/galleries/iq/v02_art.webp",
+          "alt": "A pattern with one piece missing"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q12_o1",
+                "img": "/static/galleries/iq/v02_o1.webp",
+                "label": "Piece 1",
+                "tags": [
+                  "pat_hit"
+                ]
+              },
+              {
+                "id": "q12_o2",
+                "img": "/static/galleries/iq/v02_o2.webp",
+                "label": "Piece 2",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q12_o3",
+                "img": "/static/galleries/iq/v02_o3.webp",
+                "label": "Piece 3",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q12_o4",
+                "img": "/static/galleries/iq/v02_o4.webp",
+                "label": "Piece 4",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q12_o5",
+                "img": "/static/galleries/iq/v02_o5.webp",
+                "label": "Piece 5",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q12_o6",
+                "img": "/static/galleries/iq/v02_o6.webp",
+                "label": "Piece 6",
+                "tags": [
+                  "pat_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q13",
+        "kicker": "QUESTION · 13/36",
+        "question": "Which piece completes the pattern?",
+        "format": "grid6",
+        "shuffle": true,
+        "art": {
+          "img": "/static/galleries/iq/v03_art.webp",
+          "alt": "A pattern with one piece missing"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q13_o1",
+                "img": "/static/galleries/iq/v03_o1.webp",
+                "label": "Piece 1",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q13_o2",
+                "img": "/static/galleries/iq/v03_o2.webp",
+                "label": "Piece 2",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q13_o3",
+                "img": "/static/galleries/iq/v03_o3.webp",
+                "label": "Piece 3",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q13_o4",
+                "img": "/static/galleries/iq/v03_o4.webp",
+                "label": "Piece 4",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q13_o5",
+                "img": "/static/galleries/iq/v03_o5.webp",
+                "label": "Piece 5",
+                "tags": [
+                  "pat_hit"
+                ]
+              },
+              {
+                "id": "q13_o6",
+                "img": "/static/galleries/iq/v03_o6.webp",
+                "label": "Piece 6",
+                "tags": [
+                  "pat_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q14",
+        "kicker": "QUESTION · 14/36",
+        "question": "Which piece completes the pattern?",
+        "format": "grid6",
+        "shuffle": true,
+        "art": {
+          "img": "/static/galleries/iq/v04_art.webp",
+          "alt": "A pattern with one piece missing"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q14_o1",
+                "img": "/static/galleries/iq/v04_o1.webp",
+                "label": "Piece 1",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q14_o2",
+                "img": "/static/galleries/iq/v04_o2.webp",
+                "label": "Piece 2",
+                "tags": [
+                  "pat_hit"
+                ]
+              },
+              {
+                "id": "q14_o3",
+                "img": "/static/galleries/iq/v04_o3.webp",
+                "label": "Piece 3",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q14_o4",
+                "img": "/static/galleries/iq/v04_o4.webp",
+                "label": "Piece 4",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q14_o5",
+                "img": "/static/galleries/iq/v04_o5.webp",
+                "label": "Piece 5",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q14_o6",
+                "img": "/static/galleries/iq/v04_o6.webp",
+                "label": "Piece 6",
+                "tags": [
+                  "pat_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q15",
+        "kicker": "QUESTION · 15/36",
+        "question": "Which piece completes the pattern?",
+        "format": "grid6",
+        "shuffle": true,
+        "art": {
+          "img": "/static/galleries/iq/v05_art.webp",
+          "alt": "A pattern with one piece missing"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q15_o1",
+                "img": "/static/galleries/iq/v05_o1.webp",
+                "label": "Piece 1",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q15_o2",
+                "img": "/static/galleries/iq/v05_o2.webp",
+                "label": "Piece 2",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q15_o3",
+                "img": "/static/galleries/iq/v05_o3.webp",
+                "label": "Piece 3",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q15_o4",
+                "img": "/static/galleries/iq/v05_o4.webp",
+                "label": "Piece 4",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q15_o5",
+                "img": "/static/galleries/iq/v05_o5.webp",
+                "label": "Piece 5",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q15_o6",
+                "img": "/static/galleries/iq/v05_o6.webp",
+                "label": "Piece 6",
+                "tags": [
+                  "pat_hit"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q16",
+        "kicker": "QUESTION · 16/36",
+        "question": "Which piece completes the pattern?",
+        "format": "grid6",
+        "shuffle": true,
+        "art": {
+          "img": "/static/galleries/iq/v06_art.webp",
+          "alt": "A pattern with one piece missing"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q16_o1",
+                "img": "/static/galleries/iq/v06_o1.webp",
+                "label": "Piece 1",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q16_o2",
+                "img": "/static/galleries/iq/v06_o2.webp",
+                "label": "Piece 2",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q16_o3",
+                "img": "/static/galleries/iq/v06_o3.webp",
+                "label": "Piece 3",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q16_o4",
+                "img": "/static/galleries/iq/v06_o4.webp",
+                "label": "Piece 4",
+                "tags": [
+                  "pat_hit"
+                ]
+              },
+              {
+                "id": "q16_o5",
+                "img": "/static/galleries/iq/v06_o5.webp",
+                "label": "Piece 5",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q16_o6",
+                "img": "/static/galleries/iq/v06_o6.webp",
+                "label": "Piece 6",
+                "tags": [
+                  "pat_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q17",
+        "kicker": "QUESTION · 17/36",
+        "question": "Which piece completes the pattern?",
+        "format": "grid6",
+        "shuffle": true,
+        "art": {
+          "img": "/static/galleries/iq/v07_art.webp",
+          "alt": "A pattern with one piece missing"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q17_o1",
+                "img": "/static/galleries/iq/v07_o1.webp",
+                "label": "Piece 1",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q17_o2",
+                "img": "/static/galleries/iq/v07_o2.webp",
+                "label": "Piece 2",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q17_o3",
+                "img": "/static/galleries/iq/v07_o3.webp",
+                "label": "Piece 3",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q17_o4",
+                "img": "/static/galleries/iq/v07_o4.webp",
+                "label": "Piece 4",
+                "tags": [
+                  "pat_hit"
+                ]
+              },
+              {
+                "id": "q17_o5",
+                "img": "/static/galleries/iq/v07_o5.webp",
+                "label": "Piece 5",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q17_o6",
+                "img": "/static/galleries/iq/v07_o6.webp",
+                "label": "Piece 6",
+                "tags": [
+                  "pat_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q18",
+        "kicker": "QUESTION · 18/36",
+        "question": "Which piece completes the pattern?",
+        "format": "grid6",
+        "shuffle": true,
+        "art": {
+          "img": "/static/galleries/iq/v08_art.webp",
+          "alt": "A pattern with one piece missing"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q18_o1",
+                "img": "/static/galleries/iq/v08_o1.webp",
+                "label": "Piece 1",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q18_o2",
+                "img": "/static/galleries/iq/v08_o2.webp",
+                "label": "Piece 2",
+                "tags": [
+                  "pat_hit"
+                ]
+              },
+              {
+                "id": "q18_o3",
+                "img": "/static/galleries/iq/v08_o3.webp",
+                "label": "Piece 3",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q18_o4",
+                "img": "/static/galleries/iq/v08_o4.webp",
+                "label": "Piece 4",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q18_o5",
+                "img": "/static/galleries/iq/v08_o5.webp",
+                "label": "Piece 5",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q18_o6",
+                "img": "/static/galleries/iq/v08_o6.webp",
+                "label": "Piece 6",
+                "tags": [
+                  "pat_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q19",
+        "kicker": "QUESTION · 19/36",
+        "question": "Which piece completes the pattern?",
+        "format": "grid6",
+        "shuffle": true,
+        "art": {
+          "img": "/static/galleries/iq/v09_art.webp",
+          "alt": "A pattern with one piece missing"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q19_o1",
+                "img": "/static/galleries/iq/v09_o1.webp",
+                "label": "Piece 1",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q19_o2",
+                "img": "/static/galleries/iq/v09_o2.webp",
+                "label": "Piece 2",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q19_o3",
+                "img": "/static/galleries/iq/v09_o3.webp",
+                "label": "Piece 3",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q19_o4",
+                "img": "/static/galleries/iq/v09_o4.webp",
+                "label": "Piece 4",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q19_o5",
+                "img": "/static/galleries/iq/v09_o5.webp",
+                "label": "Piece 5",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q19_o6",
+                "img": "/static/galleries/iq/v09_o6.webp",
+                "label": "Piece 6",
+                "tags": [
+                  "log_hit"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q20",
+        "kicker": "QUESTION · 20/36",
+        "question": "Which word did we ask you to remember at the start?",
+        "format": "text5",
+        "shuffle": false,
+        "letters": true,
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q20_1",
+                "label": "Smart",
+                "tags": [
+                  "mem_miss"
+                ]
+              },
+              {
+                "id": "q20_2",
+                "label": "IQ",
+                "tags": [
+                  "mem_miss"
+                ]
+              },
+              {
+                "id": "q20_3",
+                "label": "Brain",
+                "tags": [
+                  "mem_miss"
+                ]
+              },
+              {
+                "id": "q20_4",
+                "label": "Cognitive",
+                "tags": [
+                  "mem_hit"
+                ]
+              },
+              {
+                "id": "q20_5",
+                "label": "Intelligence",
+                "tags": [
+                  "mem_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q21",
+        "kicker": "QUESTION · 21/36",
+        "question": "Which number completes the grid?",
+        "format": "text5",
+        "shuffle": false,
+        "art": {
+          "img": "/static/galleries/iq/n01_art.webp",
+          "alt": "A grid of numbers with one missing"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q21_1",
+                "label": "8",
+                "tags": [
+                  "num_miss"
+                ]
+              },
+              {
+                "id": "q21_2",
+                "label": "9",
+                "tags": [
+                  "num_miss"
+                ]
+              },
+              {
+                "id": "q21_3",
+                "label": "10",
+                "tags": [
+                  "num_hit"
+                ]
+              },
+              {
+                "id": "q21_4",
+                "label": "12",
+                "tags": [
+                  "num_miss"
+                ]
+              },
+              {
+                "id": "q21_5",
+                "label": "14",
+                "tags": [
+                  "num_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q22",
+        "kicker": "QUESTION · 22/36",
+        "question": "Which number completes the grid?",
+        "format": "text5",
+        "shuffle": false,
+        "art": {
+          "img": "/static/galleries/iq/n02_art.webp",
+          "alt": "A grid of numbers with one missing"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q22_1",
+                "label": "11",
+                "tags": [
+                  "num_miss"
+                ]
+              },
+              {
+                "id": "q22_2",
+                "label": "12",
+                "tags": [
+                  "num_miss"
+                ]
+              },
+              {
+                "id": "q22_3",
+                "label": "14",
+                "tags": [
+                  "num_hit"
+                ]
+              },
+              {
+                "id": "q22_4",
+                "label": "15",
+                "tags": [
+                  "num_miss"
+                ]
+              },
+              {
+                "id": "q22_5",
+                "label": "16",
+                "tags": [
+                  "num_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q23",
+        "kicker": "QUESTION · 23/36",
+        "question": "Which piece completes the pattern?",
+        "format": "grid6",
+        "shuffle": true,
+        "art": {
+          "img": "/static/galleries/iq/v10_art.webp",
+          "alt": "A pattern with one piece missing"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q23_o1",
+                "img": "/static/galleries/iq/v10_o1.webp",
+                "label": "Piece 1",
+                "tags": [
+                  "pat_hit"
+                ]
+              },
+              {
+                "id": "q23_o2",
+                "img": "/static/galleries/iq/v10_o2.webp",
+                "label": "Piece 2",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q23_o3",
+                "img": "/static/galleries/iq/v10_o3.webp",
+                "label": "Piece 3",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q23_o4",
+                "img": "/static/galleries/iq/v10_o4.webp",
+                "label": "Piece 4",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q23_o5",
+                "img": "/static/galleries/iq/v10_o5.webp",
+                "label": "Piece 5",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q23_o6",
+                "img": "/static/galleries/iq/v10_o6.webp",
+                "label": "Piece 6",
+                "tags": [
+                  "pat_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q24",
+        "kicker": "QUESTION · 24/36",
+        "question": "Which piece completes the pattern?",
+        "format": "grid6",
+        "shuffle": true,
+        "art": {
+          "img": "/static/galleries/iq/v11_art.webp",
+          "alt": "A pattern with one piece missing"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q24_o1",
+                "img": "/static/galleries/iq/v11_o1.webp",
+                "label": "Piece 1",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q24_o2",
+                "img": "/static/galleries/iq/v11_o2.webp",
+                "label": "Piece 2",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q24_o3",
+                "img": "/static/galleries/iq/v11_o3.webp",
+                "label": "Piece 3",
+                "tags": [
+                  "log_hit"
+                ]
+              },
+              {
+                "id": "q24_o4",
+                "img": "/static/galleries/iq/v11_o4.webp",
+                "label": "Piece 4",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q24_o5",
+                "img": "/static/galleries/iq/v11_o5.webp",
+                "label": "Piece 5",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q24_o6",
+                "img": "/static/galleries/iq/v11_o6.webp",
+                "label": "Piece 6",
+                "tags": [
+                  "log_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q25",
+        "kicker": "QUESTION · 25/36",
+        "question": "Which piece completes the pattern?",
+        "format": "grid6",
+        "shuffle": true,
+        "art": {
+          "img": "/static/galleries/iq/v12_art.webp",
+          "alt": "A pattern with one piece missing"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q25_o1",
+                "img": "/static/galleries/iq/v12_o1.webp",
+                "label": "Piece 1",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q25_o2",
+                "img": "/static/galleries/iq/v12_o2.webp",
+                "label": "Piece 2",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q25_o3",
+                "img": "/static/galleries/iq/v12_o3.webp",
+                "label": "Piece 3",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q25_o4",
+                "img": "/static/galleries/iq/v12_o4.webp",
+                "label": "Piece 4",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q25_o5",
+                "img": "/static/galleries/iq/v12_o5.webp",
+                "label": "Piece 5",
+                "tags": [
+                  "pat_hit"
+                ]
+              },
+              {
+                "id": "q25_o6",
+                "img": "/static/galleries/iq/v12_o6.webp",
+                "label": "Piece 6",
+                "tags": [
+                  "pat_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q26",
+        "kicker": "QUESTION · 26/36",
+        "question": "Which piece completes the pattern?",
+        "format": "grid6",
+        "shuffle": true,
+        "art": {
+          "img": "/static/galleries/iq/v13_art.webp",
+          "alt": "A pattern with one piece missing"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q26_o1",
+                "img": "/static/galleries/iq/v13_o1.webp",
+                "label": "Piece 1",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q26_o2",
+                "img": "/static/galleries/iq/v13_o2.webp",
+                "label": "Piece 2",
+                "tags": [
+                  "pat_hit"
+                ]
+              },
+              {
+                "id": "q26_o3",
+                "img": "/static/galleries/iq/v13_o3.webp",
+                "label": "Piece 3",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q26_o4",
+                "img": "/static/galleries/iq/v13_o4.webp",
+                "label": "Piece 4",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q26_o5",
+                "img": "/static/galleries/iq/v13_o5.webp",
+                "label": "Piece 5",
+                "tags": [
+                  "pat_miss"
+                ]
+              },
+              {
+                "id": "q26_o6",
+                "img": "/static/galleries/iq/v13_o6.webp",
+                "label": "Piece 6",
+                "tags": [
+                  "pat_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q27",
+        "kicker": "QUESTION · 27/36",
+        "question": "Which piece completes the pattern?",
+        "format": "grid6",
+        "shuffle": true,
+        "art": {
+          "img": "/static/galleries/iq/v14_art.webp",
+          "alt": "A pattern with one piece missing"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q27_o1",
+                "img": "/static/galleries/iq/v14_o1.webp",
+                "label": "Piece 1",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q27_o2",
+                "img": "/static/galleries/iq/v14_o2.webp",
+                "label": "Piece 2",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q27_o3",
+                "img": "/static/galleries/iq/v14_o3.webp",
+                "label": "Piece 3",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q27_o4",
+                "img": "/static/galleries/iq/v14_o4.webp",
+                "label": "Piece 4",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q27_o5",
+                "img": "/static/galleries/iq/v14_o5.webp",
+                "label": "Piece 5",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q27_o6",
+                "img": "/static/galleries/iq/v14_o6.webp",
+                "label": "Piece 6",
+                "tags": [
+                  "log_hit"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q28",
+        "kicker": "QUESTION · 28/36",
+        "question": "Which piece completes the pattern?",
+        "format": "grid6",
+        "shuffle": true,
+        "art": {
+          "img": "/static/galleries/iq/v15_art.webp",
+          "alt": "A pattern with one piece missing"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q28_o1",
+                "img": "/static/galleries/iq/v15_o1.webp",
+                "label": "Piece 1",
+                "tags": [
+                  "log_hit"
+                ]
+              },
+              {
+                "id": "q28_o2",
+                "img": "/static/galleries/iq/v15_o2.webp",
+                "label": "Piece 2",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q28_o3",
+                "img": "/static/galleries/iq/v15_o3.webp",
+                "label": "Piece 3",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q28_o4",
+                "img": "/static/galleries/iq/v15_o4.webp",
+                "label": "Piece 4",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q28_o5",
+                "img": "/static/galleries/iq/v15_o5.webp",
+                "label": "Piece 5",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q28_o6",
+                "img": "/static/galleries/iq/v15_o6.webp",
+                "label": "Piece 6",
+                "tags": [
+                  "log_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q29",
+        "kicker": "QUESTION · 29/36",
+        "question": "Which piece completes the pattern?",
+        "format": "grid6",
+        "shuffle": true,
+        "art": {
+          "img": "/static/galleries/iq/v16_art.webp",
+          "alt": "A pattern with one piece missing"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q29_o1",
+                "img": "/static/galleries/iq/v16_o1.webp",
+                "label": "Piece 1",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q29_o2",
+                "img": "/static/galleries/iq/v16_o2.webp",
+                "label": "Piece 2",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q29_o3",
+                "img": "/static/galleries/iq/v16_o3.webp",
+                "label": "Piece 3",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q29_o4",
+                "img": "/static/galleries/iq/v16_o4.webp",
+                "label": "Piece 4",
+                "tags": [
+                  "log_hit"
+                ]
+              },
+              {
+                "id": "q29_o5",
+                "img": "/static/galleries/iq/v16_o5.webp",
+                "label": "Piece 5",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q29_o6",
+                "img": "/static/galleries/iq/v16_o6.webp",
+                "label": "Piece 6",
+                "tags": [
+                  "log_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q30",
+        "kicker": "QUESTION · 30/36",
+        "question": "Which piece completes the pattern?",
+        "format": "grid6",
+        "shuffle": true,
+        "art": {
+          "img": "/static/galleries/iq/v17_art.webp",
+          "alt": "A pattern with one piece missing"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q30_o1",
+                "img": "/static/galleries/iq/v17_o1.webp",
+                "label": "Piece 1",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q30_o2",
+                "img": "/static/galleries/iq/v17_o2.webp",
+                "label": "Piece 2",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q30_o3",
+                "img": "/static/galleries/iq/v17_o3.webp",
+                "label": "Piece 3",
+                "tags": [
+                  "log_hit"
+                ]
+              },
+              {
+                "id": "q30_o4",
+                "img": "/static/galleries/iq/v17_o4.webp",
+                "label": "Piece 4",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q30_o5",
+                "img": "/static/galleries/iq/v17_o5.webp",
+                "label": "Piece 5",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q30_o6",
+                "img": "/static/galleries/iq/v17_o6.webp",
+                "label": "Piece 6",
+                "tags": [
+                  "log_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q31",
+        "kicker": "QUESTION · 31/36",
+        "question": "I believe intelligence develops through continuous effort",
+        "format": "text5",
+        "shuffle": false,
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q31_1",
+                "label": "Strongly Agree",
+                "tone": "pos",
+                "tags": [
+                  "lik_effort",
+                  "lik_pos"
+                ]
+              },
+              {
+                "id": "q31_2",
+                "label": "Agree",
+                "tone": "pos",
+                "tags": [
+                  "lik_effort",
+                  "lik_pos"
+                ]
+              },
+              {
+                "id": "q31_3",
+                "label": "Neutral",
+                "tone": "mid",
+                "tags": [
+                  "lik_effort",
+                  "lik_mid"
+                ]
+              },
+              {
+                "id": "q31_4",
+                "label": "Disagree",
+                "tone": "neg",
+                "tags": [
+                  "lik_effort",
+                  "lik_neg"
+                ]
+              },
+              {
+                "id": "q31_5",
+                "label": "Strongly Disagree",
+                "tone": "neg",
+                "tags": [
+                  "lik_effort",
+                  "lik_neg"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q32",
+        "kicker": "QUESTION · 32/36",
+        "question": "Which piece completes the pattern?",
+        "format": "grid6",
+        "shuffle": true,
+        "art": {
+          "img": "/static/galleries/iq/v18_art.webp",
+          "alt": "A pattern with one piece missing"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q32_o1",
+                "img": "/static/galleries/iq/v18_o1.webp",
+                "label": "Piece 1",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q32_o2",
+                "img": "/static/galleries/iq/v18_o2.webp",
+                "label": "Piece 2",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q32_o3",
+                "img": "/static/galleries/iq/v18_o3.webp",
+                "label": "Piece 3",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q32_o4",
+                "img": "/static/galleries/iq/v18_o4.webp",
+                "label": "Piece 4",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q32_o5",
+                "img": "/static/galleries/iq/v18_o5.webp",
+                "label": "Piece 5",
+                "tags": [
+                  "log_hit"
+                ]
+              },
+              {
+                "id": "q32_o6",
+                "img": "/static/galleries/iq/v18_o6.webp",
+                "label": "Piece 6",
+                "tags": [
+                  "log_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q33",
+        "kicker": "QUESTION · 33/36",
+        "question": "Which piece completes the pattern?",
+        "format": "grid6",
+        "shuffle": true,
+        "art": {
+          "img": "/static/galleries/iq/v19_art.webp",
+          "alt": "A pattern with one piece missing"
+        },
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q33_o1",
+                "img": "/static/galleries/iq/v19_o1.webp",
+                "label": "Piece 1",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q33_o2",
+                "img": "/static/galleries/iq/v19_o2.webp",
+                "label": "Piece 2",
+                "tags": [
+                  "log_hit"
+                ]
+              },
+              {
+                "id": "q33_o3",
+                "img": "/static/galleries/iq/v19_o3.webp",
+                "label": "Piece 3",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q33_o4",
+                "img": "/static/galleries/iq/v19_o4.webp",
+                "label": "Piece 4",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q33_o5",
+                "img": "/static/galleries/iq/v19_o5.webp",
+                "label": "Piece 5",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q33_o6",
+                "img": "/static/galleries/iq/v19_o6.webp",
+                "label": "Piece 6",
+                "tags": [
+                  "log_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q34",
+        "kicker": "QUESTION · 34/36",
+        "question": "Which piece completes the pattern?",
+        "format": "grid6",
+        "shuffle": true,
+        "art": {
+          "img": "/static/galleries/iq/v20_art.webp",
+          "alt": "A pattern with one piece missing"
+        },
+        "sub": "Here a line that appears in both cells cancels out.",
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q34_o1",
+                "img": "/static/galleries/iq/v20_o1.webp",
+                "label": "Piece 1",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q34_o2",
+                "img": "/static/galleries/iq/v20_o2.webp",
+                "label": "Piece 2",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q34_o3",
+                "img": "/static/galleries/iq/v20_o3.webp",
+                "label": "Piece 3",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q34_o4",
+                "img": "/static/galleries/iq/v20_o4.webp",
+                "label": "Piece 4",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q34_o5",
+                "img": "/static/galleries/iq/v20_o5.webp",
+                "label": "Piece 5",
+                "tags": [
+                  "log_miss"
+                ]
+              },
+              {
+                "id": "q34_o6",
+                "img": "/static/galleries/iq/v20_o6.webp",
+                "label": "Piece 6",
+                "tags": [
+                  "log_hit"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q35",
+        "kicker": "QUESTION · 35/36",
+        "question": "I notice small details that others miss",
+        "format": "text5",
+        "shuffle": false,
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q35_1",
+                "label": "Strongly Agree",
+                "tone": "pos",
+                "tags": [
+                  "lik_detail",
+                  "lik_pos"
+                ]
+              },
+              {
+                "id": "q35_2",
+                "label": "Agree",
+                "tone": "pos",
+                "tags": [
+                  "lik_detail",
+                  "lik_pos"
+                ]
+              },
+              {
+                "id": "q35_3",
+                "label": "Neutral",
+                "tone": "mid",
+                "tags": [
+                  "lik_detail",
+                  "lik_mid"
+                ]
+              },
+              {
+                "id": "q35_4",
+                "label": "Disagree",
+                "tone": "neg",
+                "tags": [
+                  "lik_detail",
+                  "lik_neg"
+                ]
+              },
+              {
+                "id": "q35_5",
+                "label": "Strongly Disagree",
+                "tone": "neg",
+                "tags": [
+                  "lik_detail",
+                  "lik_neg"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q36",
+        "kicker": "QUESTION · 36/36",
+        "question": "The number you memorized was…",
+        "format": "text4",
+        "shuffle": false,
+        "letters": true,
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q36_1",
+                "label": "7421",
+                "tags": [
+                  "mem_miss"
+                ]
+              },
+              {
+                "id": "q36_2",
+                "label": "4726",
+                "tags": [
+                  "mem_hit"
+                ]
+              },
+              {
+                "id": "q36_3",
+                "label": "4762",
+                "tags": [
+                  "mem_miss"
+                ]
+              },
+              {
+                "id": "q36_4",
+                "label": "2746",
+                "tags": [
+                  "mem_miss"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q37",
+        "kicker": "ABOUT YOU · 1/2",
+        "question": "What is your age?",
+        "format": "text5",
+        "shuffle": false,
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q37_1",
+                "label": "18–25",
+                "tags": [
+                  "age_21"
+                ]
+              },
+              {
+                "id": "q37_2",
+                "label": "26–29",
+                "tags": [
+                  "age_30"
+                ]
+              },
+              {
+                "id": "q37_3",
+                "label": "30–44",
+                "tags": [
+                  "age_40"
+                ]
+              },
+              {
+                "id": "q37_4",
+                "label": "45–60",
+                "tags": [
+                  "age_50"
+                ]
+              },
+              {
+                "id": "q37_5",
+                "label": "61 or older",
+                "tags": [
+                  "age_65"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "q38",
+        "kicker": "ABOUT YOU · 2/2",
+        "question": "What is your education level?",
+        "format": "text5",
+        "shuffle": false,
+        "pairs": [
+          {
+            "id": "p1",
+            "images": [
+              {
+                "id": "q38_1",
+                "label": "Some high school",
+                "tags": [
+                  "edu_1"
+                ]
+              },
+              {
+                "id": "q38_2",
+                "label": "High school diploma",
+                "tags": [
+                  "edu_2"
+                ]
+              },
+              {
+                "id": "q38_3",
+                "label": "College or trade school",
+                "tags": [
+                  "edu_3"
+                ]
+              },
+              {
+                "id": "q38_4",
+                "label": "Bachelor's degree",
+                "tags": [
+                  "edu_4"
+                ]
+              },
+              {
+                "id": "q38_5",
+                "label": "Graduate degree",
+                "tags": [
+                  "edu_5"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "interstitials": [
+    {
+      "after_step": 6,
+      "template": "confirm",
+      "kicker": "Memorize this number sequence",
+      "line": "7 3 8 5",
+      "sub": "Disappears in 4 seconds",
+      "auto_advance_ms": 4000
+    },
+    {
+      "after_step": 7,
+      "template": "confirm",
+      "kicker": "Memorize this number sequence",
+      "line": "4 9 2 6 1",
+      "sub": "Disappears in 4 seconds",
+      "auto_advance_ms": 4000
+    },
+    {
+      "after_step": 8,
+      "template": "confirm",
+      "kicker": "Memorize this number sequence",
+      "line": "3 8 5 1 7 4",
+      "sub": "Disappears in 4 seconds",
+      "auto_advance_ms": 4000
+    },
+    {
+      "after_step": 11,
+      "template": "confirm",
+      "kicker": "Checkpoint",
+      "line": "You're moving faster than most people at this point ⚡",
+      "sub": "Quick decisions help people adapt under pressure — like spotting details or answering swiftly.",
+      "cta": "Continue",
+      "auto_advance_ms": 2600
+    },
+    {
+      "after_step": 22,
+      "template": "confirm",
+      "kicker": "Checkpoint",
+      "line": "A pattern is starting to show in how you think 👀",
+      "sub": "Every answer adds detail to your cognitive profile — how you reason, recall and solve under pressure.",
+      "cta": "Continue",
+      "auto_advance_ms": 2600,
+      "personal": {
+        "axis": "pat",
+        "lines": {
+          "pat_hit": {
+            "line": "Patterns don't hide from you.",
+            "sub": "Pattern recognition is your strong suit so far."
+          },
+          "pat_miss": {
+            "line": "Patterns take you a beat.",
+            "sub": "That's the zone with the most room — and the easiest to train."
+          }
+        }
+      }
+    },
+    {
+      "after_step": 23,
+      "template": "confirm",
+      "kicker": "Memorize this number",
+      "line": "4726",
+      "sub": "You will be asked about it after the quiz",
+      "cta": "I've memorized it",
+      "hold": true
+    },
+    {
+      "after_step": 31,
+      "template": "almost",
+      "kicker": "Almost there",
+      "line": "Only 5 questions left!",
+      "sub": "You've answered 86% of the questions. Five more until your IQ score is ready.",
+      "cta": "Continue",
+      "auto_advance_ms": 2400
+    },
+    {
+      "after_step": 34,
+      "template": "confirm",
+      "kicker": "Memorize one more word",
+      "line": "Elephant",
+      "cta": "I've memorized it",
+      "hold": true
+    },
+    {
+      "after_step": 38,
+      "template": "almost",
+      "kicker": "Computing",
+      "line": "All 38 in.",
+      "sub": "Calculating your IQ score…",
+      "cta": "See my IQ score",
+      "auto_advance_ms": 2400
+    }
+  ],
+  "analyzing": {
+    "duration_ms": 6000,
+    "text": "Calculating your IQ score…",
+    "messages": [
+      "Scoring memory…",
+      "Scoring logic…",
+      "Scoring pattern recognition…",
+      "Scoring numeric reasoning…",
+      "Scoring verbal reasoning…",
+      "Placing you on the curve…"
+    ]
+  },
+  "analyzing_echo": true,
+  "iq_score": {
+    "base": 70,
+    "per_hit": 2.5,
+    "min": 70,
+    "max": 145,
+    "scored": 30,
+    "sd": 15,
+    "mean": 100,
+    "domains": {
+      "mem": "Memory",
+      "log": "Logic",
+      "pat": "Pattern",
+      "num": "Numeric",
+      "vrb": "Verbal"
+    }
+  },
+  "styles": [
+    {
+      "id": "memory_mind",
+      "name": "The Recorder",
+      "tags": [
+        "mem_hit"
+      ],
+      "accent": "#3B7DD8",
+      "blurb": "You hold things. What you were shown a minute ago is still there when it is asked for, which is why the callbacks felt easier to you than they do to most. The Recorder gets sharper fastest by adding one thing at a time to what it already carries."
+    },
+    {
+      "id": "logic_mind",
+      "name": "The Analyst",
+      "tags": [
+        "log_hit"
+      ],
+      "accent": "#8E6FD8",
+      "blurb": "You take a thing apart before you answer it. When two moves happen at once you follow both, and you would rather be a beat slower than guess. The Analyst gets sharper fastest by trusting the first clean read a little sooner."
+    },
+    {
+      "id": "pattern_mind",
+      "name": "The Pattern Seer",
+      "tags": [
+        "pat_hit"
+      ],
+      "accent": "#4CAF7D",
+      "blurb": "You see what repeats. A row has barely started and you already know where it is going, often before you could say why. The Pattern Seer gets sharper fastest by checking the one case that looks like it fits and does not."
+    },
+    {
+      "id": "number_mind",
+      "name": "The Calculator",
+      "tags": [
+        "num_hit"
+      ],
+      "accent": "#F2B33D",
+      "blurb": "Numbers line up for you. You find the step between two figures without writing it down, and a sequence reads to you like a sentence. The Calculator gets sharper fastest by slowing down on the questions that only look like sums."
+    },
+    {
+      "id": "word_mind",
+      "name": "The Wordsmith",
+      "tags": [
+        "vrb_hit"
+      ],
+      "accent": "#E0744F",
+      "blurb": "You read what was actually written. The catch in a question is in its wording, and you find it where most people answer the question they expected. The Wordsmith gets sharper fastest by giving shapes the attention it gives sentences."
+    }
+  ],
+  "pricing": {
+    "amount_cents": 999,
+    "currency": "eur",
+    "cta": "Reveal my IQ score"
+  },
+  "sale": {
+    "active": true,
+    "price_cents": 499,
+    "regular_price_cents": 999,
+    "label": "Launch Offer",
+    "ends": "2026-12-31T23:59:59-12:00"
+  },
+  "checkout": {
+    "kicker": "Your IQ score is ready",
+    "product_name": "Your IQ Score & Cognitive Report",
+    "product_image": "/static/brand/icon-512.png",
+    "single_page": true,
+    "express": true,
+    "withdrawal_consent": true,
+    "commerce": {
+      "anchor_head": "A {price} report scored from your own 30 answers",
+      "anchor_head_accent": "scored from your own 30 answers",
+      "price_anchor": "A book of puzzles about nobody in particular costs more",
+      "price_anchor_accent": "costs more",
+      "price_note": "one-time",
+      "badges": [
+        "One-time",
+        "No subscription, ever"
+      ],
+      "price_suffix": "one-time · no subscription",
+      "trust": [
+        "Secure via Stripe",
+        "Instant delivery",
+        "PDF to your email"
+      ],
+      "mid_line": "Your score and your full report, for less than a coffee.",
+      "mid_line_accent": "a coffee",
+      "mid_button": "See what's inside ↓",
+      "sticky_label": "Reveal My IQ Score — {price}"
+    },
+    "title": "Your {style} Report",
+    "proof_line": "Scored from your 30 answers",
+    "manifest_hero": "strengths",
+    "manifest_head": "What's inside — {n} sections, yours forever",
+    "anchor_head": "A {price} report scored from your own 30 answers",
+    "anchor": "A book of puzzles about nobody in particular costs more. Your complete report — {price}, once.",
+    "reframe": "Less than a coffee. Yours forever.",
+    "price_suffix": "one-time · no subscription",
+    "cta_label": "Reveal my IQ score — {price}",
+    "consent_prechecked": false,
+    "trust": [
+      "Secure via Stripe",
+      "Instant delivery",
+      "PDF to your email"
+    ],
+    "eu_withdrawal_text": "Instant delivery — I waive my 14-day withdrawal right."
+  },
+  "report": {
+    "generating_messages": [
+      "Weighing your 30 answers across the five domains…",
+      "Working out where you sit on the curve…",
+      "Picking the drill that moves your score most…",
+      "Almost there — writing your report…"
+    ],
+    "sections": [
+      {
+        "id": "profile",
+        "title": "Your Cognitive Profile",
+        "teaser_line": "Five domains, scored off your own answers, side by side.",
+        "enabled": true,
+        "preview": [
+          "Memory, logic, pattern, numeric and verbal — one bar each, and the two doing most of the lifting.",
+          "It names the domain to lean on and the one with the most room."
+        ],
+        "reveal": {
+          "mode": "visible"
+        }
+      },
+      {
+        "id": "score",
+        "title": "Your IQ Score & Percentile",
+        "teaser_line": "The number your 30 answers add up to, and where it sits on the curve.",
+        "enabled": true,
+        "preview": [
+          "One score, on the scale where 100 is the middle and 15 points is one step.",
+          "It says how many people out of a hundred you scored above, and what moved the number most."
+        ],
+        "reveal": {
+          "mode": "locked"
+        }
+      },
+      {
+        "id": "stand",
+        "title": "Where You Stand — vs your age and education group",
+        "teaser_line": "Your score beside the people most like you.",
+        "enabled": true,
+        "preview": [
+          "The same number, set against your own age band and your own level of schooling.",
+          "It shows which of the two comparisons flatters you and which one is the fairer read."
+        ],
+        "reveal": {
+          "mode": "locked"
+        }
+      },
+      {
+        "id": "strengths",
+        "title": "5 Strengths & 2 Habits Holding You Back",
+        "teaser_line": "Five things you already do well. And the two habits quietly costing you points.",
+        "enabled": true,
+        "preview": [
+          "The first strength reads as obvious written down, and it is the one the rest builds on.",
+          "Both habits come with the swap that replaces them, and the easier one is first."
+        ],
+        "reveal": {
+          "mode": "locked"
+        }
+      },
+      {
+        "id": "answers",
+        "title": "Your 30 Answers, Reviewed",
+        "teaser_line": "Every scored question, what you chose, and the rule behind the right one.",
+        "enabled": true,
+        "preview": [
+          "Question by question: your answer, the right one, and the rule in a sentence.",
+          "The ones you dropped are grouped by what they have in common, which is usually one thing."
+        ],
+        "reveal": {
+          "mode": "locked"
+        }
+      },
+      {
+        "id": "certificate",
+        "title": "Your Shareable Score Card",
+        "teaser_line": "Your score and your type on one card, made to be sent.",
+        "enabled": true,
+        "preview": [
+          "A clean card with your number, your type and your strongest domain.",
+          "It is yours to post or keep, and it carries nothing you did not choose to show."
+        ],
+        "reveal": {
+          "mode": "locked"
+        }
+      },
+      {
+        "id": "plan",
+        "title": "Your 7-Day Sharpen Plan",
+        "teaser_line": "One small thing a day for a week, aimed at the domain with the most room.",
+        "enabled": true,
+        "preview": [
+          "Seven days, each a single thing under five minutes, chosen for your lowest bar.",
+          "Every day says what it sharpens, so you can watch the number you are moving."
+        ],
+        "reveal": {
+          "mode": "locked"
+        }
+      }
+    ],
+    "print_whole": true
+  },
+  "result": {
+    "mistakes_teaser": "You have seen your profile. The score, the comparison and the plan are what the report adds — and one of them explains your lowest bar on its own.",
+    "value_banner": "Seven chapters, your score and a seven-day plan — built from your own answers, yours to keep. For entertainment and educational purposes only. Not a clinical or professional assessment."
+  },
+  "result_copy": {
+    "kicker": "Your IQ score",
+    "score_kicker": "Your score",
+    "blend_note": "even split",
+    "taps_caption": "Read from your answers:",
+    "balance_title": "Your five domains",
+    "head_title": "Your thinking type",
+    "score_lead": "Scored just now",
+    "score_room": "Clear room in {k} of your 5 domains.",
+    "score_room_none": "Close run — the points you dropped are all in the details.",
+    "score_elite": "Top-band run. See what's behind it inside.",
+    "head_caption": "Five domains, scored off your own answers.",
+    "offer_sub": "Your score and your complete report — once, forever.",
+    "locked_note": "Unlocks with full report",
+    "price_regular_aria": "Regular price {price}",
+    "delivered_note": "A PDF of this report is in your inbox. This page stays at the link you were sent back to.",
+    "improve_cta": "Reveal my score",
+    "improve_foot": "Follow the 7-day plan, take it again — the score climbs.",
+    "profile": {
+      "bridge": "Your report, written for {type}:",
+      "offer_head": "Your IQ score & report — scored from your 30 answers",
+      "offer_personal": "Most of your dropped points are in {round}. The drill for it is inside.",
+      "offer_personal_elite": "A close run. The report shows what is behind it.",
+      "offer_hero_kicker": "Your IQ score",
+      "offer_hero_line": "The exact number your 30 answers add up to — revealed on the first page.",
+      "offer_cards": [
+        {
+          "icon": "target",
+          "title": "Score & percentile",
+          "sub": "Where you sit on the curve"
+        },
+        {
+          "icon": "calendar",
+          "title": "7-day plan",
+          "sub": "One small thing each day"
+        },
+        {
+          "icon": "bolt",
+          "title": "5 strengths · 2 habits",
+          "sub": "What to lean on, what to swap"
+        },
+        {
+          "icon": "plate",
+          "title": "30 answers, reviewed",
+          "sub": "The rule behind every one"
+        }
+      ],
+      "offer_chips": [
+        "One-time",
+        "No subscription, ever",
+        "Instant + email copy"
+      ],
+      "share_cta": "Challenge a friend",
+      "share_line": "I took the Mazzin IQ test. Beat me?",
+      "share_copied": "Copied — send it",
+      "essence": {
+        "memory_mind": "You hold what you were shown. That is the one that sharpens fastest.",
+        "logic_mind": "You follow two moves at once. Speed is next.",
+        "pattern_mind": "You see where a row is going. Now check the exception.",
+        "number_mind": "Numbers line up for you. Shapes are your easiest gain.",
+        "word_mind": "You read what was written. Now give shapes the same care."
+      }
+    }
+  },
+  "share_cards": [
+    {
+      "id": "memory_mind",
+      "img": "/static/galleries/iq/share_mem.webp",
+      "persona": "The Recorder",
+      "colors": [
+        {
+          "name": "Signal",
+          "hex": "#3B7DD8",
+          "element": "form"
+        },
+        {
+          "name": "Deep Ink",
+          "hex": "#1F2430",
+          "element": "type"
+        },
+        {
+          "name": "Warm Chalk",
+          "hex": "#FAFAF7",
+          "element": "ground"
+        }
+      ]
+    },
+    {
+      "id": "logic_mind",
+      "img": "/static/galleries/iq/share_log.webp",
+      "persona": "The Analyst",
+      "colors": [
+        {
+          "name": "Signal",
+          "hex": "#8E6FD8",
+          "element": "form"
+        },
+        {
+          "name": "Deep Ink",
+          "hex": "#1F2430",
+          "element": "type"
+        },
+        {
+          "name": "Warm Chalk",
+          "hex": "#FAFAF7",
+          "element": "ground"
+        }
+      ]
+    },
+    {
+      "id": "pattern_mind",
+      "img": "/static/galleries/iq/share_pat.webp",
+      "persona": "The Pattern Seer",
+      "colors": [
+        {
+          "name": "Signal",
+          "hex": "#4CAF7D",
+          "element": "form"
+        },
+        {
+          "name": "Deep Ink",
+          "hex": "#1F2430",
+          "element": "type"
+        },
+        {
+          "name": "Warm Chalk",
+          "hex": "#FAFAF7",
+          "element": "ground"
+        }
+      ]
+    },
+    {
+      "id": "number_mind",
+      "img": "/static/galleries/iq/share_num.webp",
+      "persona": "The Calculator",
+      "colors": [
+        {
+          "name": "Signal",
+          "hex": "#F2B33D",
+          "element": "form"
+        },
+        {
+          "name": "Deep Ink",
+          "hex": "#1F2430",
+          "element": "type"
+        },
+        {
+          "name": "Warm Chalk",
+          "hex": "#FAFAF7",
+          "element": "ground"
+        }
+      ]
+    },
+    {
+      "id": "word_mind",
+      "img": "/static/galleries/iq/share_vrb.webp",
+      "persona": "The Wordsmith",
+      "colors": [
+        {
+          "name": "Signal",
+          "hex": "#E0744F",
+          "element": "form"
+        },
+        {
+          "name": "Deep Ink",
+          "hex": "#1F2430",
+          "element": "type"
+        },
+        {
+          "name": "Warm Chalk",
+          "hex": "#FAFAF7",
+          "element": "ground"
+        }
+      ]
+    }
+  ]
+}
