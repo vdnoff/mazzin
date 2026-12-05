@@ -741,3 +741,6 @@ bottom.
 
 ## 2026-12-05 — claude/iq-engine-formats
 - engine: text5 format, step.art stimulus image, option tone
+
+## 2026-12-05 — claude/iq-gallery
+- iq: deterministic Raven-style gallery + manifest
