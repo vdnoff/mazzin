@@ -15,7 +15,7 @@
     "kicker": "IQ TEST",
     "image": "/static/galleries/iq/iq_intro.webp",
     "headline": "How smart are you, really?",
-    "sub": "30 questions on patterns, numbers, logic and memory. Your IQ score and cognitive profile at the end.",
+    "sub": "38 questions on patterns, numbers, logic and memory. Your IQ score and cognitive profile at the end.",
     "chips": [
       "5 MINUTES",
       "NO SIGN-UP",
@@ -29,7 +29,7 @@
   "swipe": {
     "pairs_count": 38,
     "headline": "IQ Test",
-    "subtext": "36 questions. No sign-up.",
+    "subtext": "38 questions. No sign-up.",
     "subtext_accent": "No sign-up.",
     "hint": "Pick the answer that fits.",
     "label_mode": "check",
@@ -38,7 +38,7 @@
     "steps": [
       {
         "id": "q01",
-        "kicker": "QUESTION · 1/36",
+        "kicker": "QUESTION · 1/38",
         "question": "A farmer has 15 sheep. All but 8 die. How many are left?",
         "format": "text5",
         "shuffle": false,
@@ -88,7 +88,7 @@
       },
       {
         "id": "q02",
-        "kicker": "QUESTION · 2/36",
+        "kicker": "QUESTION · 2/38",
         "question": "You pass the person in 2nd place. What place are you?",
         "format": "text5",
         "shuffle": false,
@@ -100,35 +100,35 @@
                 "id": "q02_1",
                 "label": "1st",
                 "tags": [
-                  "warm"
+                  "vrb_miss"
                 ]
               },
               {
                 "id": "q02_2",
                 "label": "2nd",
                 "tags": [
-                  "warm"
+                  "vrb_hit"
                 ]
               },
               {
                 "id": "q02_3",
                 "label": "3rd",
                 "tags": [
-                  "warm"
+                  "vrb_miss"
                 ]
               },
               {
                 "id": "q02_4",
                 "label": "4th",
                 "tags": [
-                  "warm"
+                  "vrb_miss"
                 ]
               },
               {
                 "id": "q02_5",
                 "label": "5th",
                 "tags": [
-                  "warm"
+                  "vrb_miss"
                 ]
               }
             ]
@@ -137,7 +137,7 @@
       },
       {
         "id": "q03",
-        "kicker": "QUESTION · 3/36",
+        "kicker": "QUESTION · 3/38",
         "question": "How many corners does a cube have?",
         "format": "text5",
         "shuffle": false,
@@ -149,35 +149,35 @@
                 "id": "q03_1",
                 "label": "6",
                 "tags": [
-                  "warm"
+                  "pat_miss"
                 ]
               },
               {
                 "id": "q03_2",
                 "label": "4",
                 "tags": [
-                  "warm"
+                  "pat_miss"
                 ]
               },
               {
                 "id": "q03_3",
                 "label": "8",
                 "tags": [
-                  "warm"
+                  "pat_hit"
                 ]
               },
               {
                 "id": "q03_4",
                 "label": "5",
                 "tags": [
-                  "warm"
+                  "pat_miss"
                 ]
               },
               {
                 "id": "q03_5",
                 "label": "12",
                 "tags": [
-                  "warm"
+                  "pat_miss"
                 ]
               }
             ]
@@ -186,7 +186,7 @@
       },
       {
         "id": "q04",
-        "kicker": "QUESTION · 4/36",
+        "kicker": "QUESTION · 4/38",
         "question": "I prefer learning through hands-on experience",
         "format": "text5",
         "shuffle": false,
@@ -245,7 +245,7 @@
       },
       {
         "id": "q05",
-        "kicker": "QUESTION · 5/36",
+        "kicker": "QUESTION · 5/38",
         "question": "What number comes next? 2, 4, 8, 16, __",
         "format": "text5",
         "shuffle": false,
@@ -294,7 +294,7 @@
       },
       {
         "id": "q06",
-        "kicker": "QUESTION · 6/36",
+        "kicker": "QUESTION · 6/38",
         "question": "What number is missing? 3, 6, 9, 12, __, 18",
         "format": "text5",
         "shuffle": false,
@@ -343,9 +343,9 @@
       },
       {
         "id": "q07",
-        "kicker": "QUESTION · 7/36",
+        "kicker": "QUESTION · 7/38",
         "question": "What was the 2nd digit?",
-        "format": "text5",
+        "format": "text4",
         "shuffle": false,
         "letters": true,
         "pairs": [
@@ -354,34 +354,27 @@
             "images": [
               {
                 "id": "q07_1",
-                "label": "2",
-                "tags": [
-                  "mem_miss"
-                ]
-              },
-              {
-                "id": "q07_2",
                 "label": "3",
                 "tags": [
                   "mem_hit"
                 ]
               },
               {
-                "id": "q07_3",
+                "id": "q07_2",
                 "label": "5",
                 "tags": [
                   "mem_miss"
                 ]
               },
               {
-                "id": "q07_4",
+                "id": "q07_3",
                 "label": "7",
                 "tags": [
                   "mem_miss"
                 ]
               },
               {
-                "id": "q07_5",
+                "id": "q07_4",
                 "label": "8",
                 "tags": [
                   "mem_miss"
@@ -393,7 +386,7 @@
       },
       {
         "id": "q08",
-        "kicker": "QUESTION · 8/36",
+        "kicker": "QUESTION · 8/38",
         "question": "What was the 3rd digit?",
         "format": "text5",
         "shuffle": false,
@@ -443,7 +436,7 @@
       },
       {
         "id": "q09",
-        "kicker": "QUESTION · 9/36",
+        "kicker": "QUESTION · 9/38",
         "question": "What was the 4th digit?",
         "format": "text5",
         "shuffle": false,
@@ -493,7 +486,7 @@
       },
       {
         "id": "q10",
-        "kicker": "QUESTION · 10/36",
+        "kicker": "QUESTION · 10/38",
         "question": "I easily visualize 3D objects in my mind",
         "format": "text5",
         "shuffle": false,
@@ -552,7 +545,7 @@
       },
       {
         "id": "q11",
-        "kicker": "QUESTION · 11/36",
+        "kicker": "QUESTION · 11/38",
         "question": "Which piece completes the pattern?",
         "format": "grid6",
         "shuffle": true,
@@ -618,7 +611,7 @@
       },
       {
         "id": "q12",
-        "kicker": "QUESTION · 12/36",
+        "kicker": "QUESTION · 12/38",
         "question": "Which piece completes the pattern?",
         "format": "grid6",
         "shuffle": true,
@@ -684,7 +677,7 @@
       },
       {
         "id": "q13",
-        "kicker": "QUESTION · 13/36",
+        "kicker": "QUESTION · 13/38",
         "question": "Which piece completes the pattern?",
         "format": "grid6",
         "shuffle": true,
@@ -750,7 +743,7 @@
       },
       {
         "id": "q14",
-        "kicker": "QUESTION · 14/36",
+        "kicker": "QUESTION · 14/38",
         "question": "Which piece completes the pattern?",
         "format": "grid6",
         "shuffle": true,
@@ -816,7 +809,7 @@
       },
       {
         "id": "q15",
-        "kicker": "QUESTION · 15/36",
+        "kicker": "QUESTION · 15/38",
         "question": "Which piece completes the pattern?",
         "format": "grid6",
         "shuffle": true,
@@ -882,7 +875,7 @@
       },
       {
         "id": "q16",
-        "kicker": "QUESTION · 16/36",
+        "kicker": "QUESTION · 16/38",
         "question": "Which piece completes the pattern?",
         "format": "grid6",
         "shuffle": true,
@@ -948,7 +941,7 @@
       },
       {
         "id": "q17",
-        "kicker": "QUESTION · 17/36",
+        "kicker": "QUESTION · 17/38",
         "question": "Which piece completes the pattern?",
         "format": "grid6",
         "shuffle": true,
@@ -1014,7 +1007,7 @@
       },
       {
         "id": "q18",
-        "kicker": "QUESTION · 18/36",
+        "kicker": "QUESTION · 18/38",
         "question": "Which piece completes the pattern?",
         "format": "grid6",
         "shuffle": true,
@@ -1080,7 +1073,7 @@
       },
       {
         "id": "q19",
-        "kicker": "QUESTION · 19/36",
+        "kicker": "QUESTION · 19/38",
         "question": "Which piece completes the pattern?",
         "format": "grid6",
         "shuffle": true,
@@ -1146,7 +1139,7 @@
       },
       {
         "id": "q20",
-        "kicker": "QUESTION · 20/36",
+        "kicker": "QUESTION · 20/38",
         "question": "Which word did we ask you to remember at the start?",
         "format": "text5",
         "shuffle": false,
@@ -1196,7 +1189,7 @@
       },
       {
         "id": "q21",
-        "kicker": "QUESTION · 21/36",
+        "kicker": "QUESTION · 21/38",
         "question": "Which number completes the grid?",
         "format": "text5",
         "shuffle": false,
@@ -1249,7 +1242,7 @@
       },
       {
         "id": "q22",
-        "kicker": "QUESTION · 22/36",
+        "kicker": "QUESTION · 22/38",
         "question": "Which number completes the grid?",
         "format": "text5",
         "shuffle": false,
@@ -1302,7 +1295,7 @@
       },
       {
         "id": "q23",
-        "kicker": "QUESTION · 23/36",
+        "kicker": "QUESTION · 23/38",
         "question": "Which piece completes the pattern?",
         "format": "grid6",
         "shuffle": true,
@@ -1368,7 +1361,7 @@
       },
       {
         "id": "q24",
-        "kicker": "QUESTION · 24/36",
+        "kicker": "QUESTION · 24/38",
         "question": "Which piece completes the pattern?",
         "format": "grid6",
         "shuffle": true,
@@ -1434,7 +1427,7 @@
       },
       {
         "id": "q25",
-        "kicker": "QUESTION · 25/36",
+        "kicker": "QUESTION · 25/38",
         "question": "Which piece completes the pattern?",
         "format": "grid6",
         "shuffle": true,
@@ -1500,7 +1493,7 @@
       },
       {
         "id": "q26",
-        "kicker": "QUESTION · 26/36",
+        "kicker": "QUESTION · 26/38",
         "question": "Which piece completes the pattern?",
         "format": "grid6",
         "shuffle": true,
@@ -1566,7 +1559,7 @@
       },
       {
         "id": "q27",
-        "kicker": "QUESTION · 27/36",
+        "kicker": "QUESTION · 27/38",
         "question": "Which piece completes the pattern?",
         "format": "grid6",
         "shuffle": true,
@@ -1632,7 +1625,7 @@
       },
       {
         "id": "q28",
-        "kicker": "QUESTION · 28/36",
+        "kicker": "QUESTION · 28/38",
         "question": "Which piece completes the pattern?",
         "format": "grid6",
         "shuffle": true,
@@ -1698,7 +1691,7 @@
       },
       {
         "id": "q29",
-        "kicker": "QUESTION · 29/36",
+        "kicker": "QUESTION · 29/38",
         "question": "Which piece completes the pattern?",
         "format": "grid6",
         "shuffle": true,
@@ -1764,7 +1757,7 @@
       },
       {
         "id": "q30",
-        "kicker": "QUESTION · 30/36",
+        "kicker": "QUESTION · 30/38",
         "question": "Which piece completes the pattern?",
         "format": "grid6",
         "shuffle": true,
@@ -1830,7 +1823,7 @@
       },
       {
         "id": "q31",
-        "kicker": "QUESTION · 31/36",
+        "kicker": "QUESTION · 31/38",
         "question": "I believe intelligence develops through continuous effort",
         "format": "text5",
         "shuffle": false,
@@ -1889,7 +1882,7 @@
       },
       {
         "id": "q32",
-        "kicker": "QUESTION · 32/36",
+        "kicker": "QUESTION · 32/38",
         "question": "Which piece completes the pattern?",
         "format": "grid6",
         "shuffle": true,
@@ -1955,7 +1948,7 @@
       },
       {
         "id": "q33",
-        "kicker": "QUESTION · 33/36",
+        "kicker": "QUESTION · 33/38",
         "question": "Which piece completes the pattern?",
         "format": "grid6",
         "shuffle": true,
@@ -2021,7 +2014,7 @@
       },
       {
         "id": "q34",
-        "kicker": "QUESTION · 34/36",
+        "kicker": "QUESTION · 34/38",
         "question": "Which piece completes the pattern?",
         "format": "grid6",
         "shuffle": true,
@@ -2088,7 +2081,7 @@
       },
       {
         "id": "q35",
-        "kicker": "QUESTION · 35/36",
+        "kicker": "QUESTION · 35/38",
         "question": "I notice small details that others miss",
         "format": "text5",
         "shuffle": false,
@@ -2147,7 +2140,7 @@
       },
       {
         "id": "q36",
-        "kicker": "QUESTION · 36/36",
+        "kicker": "QUESTION · 36/38",
         "question": "The number you memorized was…",
         "format": "text4",
         "shuffle": false,
@@ -2190,7 +2183,7 @@
       },
       {
         "id": "q37",
-        "kicker": "ABOUT YOU · 1/2",
+        "kicker": "ABOUT YOU · 37/38",
         "question": "What is your age?",
         "format": "text5",
         "shuffle": false,
@@ -2239,7 +2232,7 @@
       },
       {
         "id": "q38",
-        "kicker": "ABOUT YOU · 2/2",
+        "kicker": "ABOUT YOU · 38/38",
         "question": "What is your education level?",
         "format": "text5",
         "shuffle": false,
@@ -2354,21 +2347,13 @@
       "hold": true
     },
     {
-      "after_step": 31,
+      "after_step": 33,
       "template": "almost",
       "kicker": "Almost there",
       "line": "Only 5 questions left!",
-      "sub": "You've answered 86% of the questions. Five more until your IQ score is ready.",
+      "sub": "You've answered 87% of the questions. Five more until your IQ score is ready.",
       "cta": "Continue",
       "auto_advance_ms": 2400
-    },
-    {
-      "after_step": 34,
-      "template": "confirm",
-      "kicker": "Memorize one more word",
-      "line": "Elephant",
-      "cta": "I've memorized it",
-      "hold": true
     },
     {
       "after_step": 38,
@@ -2395,10 +2380,10 @@
   "analyzing_echo": true,
   "iq_score": {
     "base": 70,
-    "per_hit": 2.5,
+    "per_hit": 2.35,
     "min": 70,
     "max": 145,
-    "scored": 30,
+    "scored": 32,
     "sd": 15,
     "mean": 100,
     "domains": {
@@ -2476,8 +2461,8 @@
     "express": true,
     "withdrawal_consent": true,
     "commerce": {
-      "anchor_head": "A {price} report scored from your own 30 answers",
-      "anchor_head_accent": "scored from your own 30 answers",
+      "anchor_head": "A {price} report scored from your own 32 answers",
+      "anchor_head_accent": "scored from your own 32 answers",
       "price_anchor": "A book of puzzles about nobody in particular costs more",
       "price_anchor_accent": "costs more",
       "price_note": "one-time",
@@ -2497,10 +2482,10 @@
       "sticky_label": "Reveal My IQ Score — {price}"
     },
     "title": "Your {style} Report",
-    "proof_line": "Scored from your 30 answers",
+    "proof_line": "Scored from your 32 answers",
     "manifest_hero": "strengths",
     "manifest_head": "What's inside — {n} sections, yours forever",
-    "anchor_head": "A {price} report scored from your own 30 answers",
+    "anchor_head": "A {price} report scored from your own 32 answers",
     "anchor": "A book of puzzles about nobody in particular costs more. Your complete report — {price}, once.",
     "reframe": "Less than a coffee. Yours forever.",
     "price_suffix": "one-time · no subscription",
@@ -2515,7 +2500,7 @@
   },
   "report": {
     "generating_messages": [
-      "Weighing your 30 answers across the five domains…",
+      "Weighing your 32 answers across the five domains…",
       "Working out where you sit on the curve…",
       "Picking the drill that moves your score most…",
       "Almost there — writing your report…"
@@ -2537,7 +2522,7 @@
       {
         "id": "score",
         "title": "Your IQ Score & Percentile",
-        "teaser_line": "The number your 30 answers add up to, and where it sits on the curve.",
+        "teaser_line": "The number your 32 answers add up to, and where it sits on the curve.",
         "enabled": true,
         "preview": [
           "One score, on the scale where 100 is the middle and 15 points is one step.",
@@ -2575,7 +2560,7 @@
       },
       {
         "id": "answers",
-        "title": "Your 30 Answers, Reviewed",
+        "title": "Your 32 Answers, Reviewed",
         "teaser_line": "Every scored question, what you chose, and the rule behind the right one.",
         "enabled": true,
         "preview": [
@@ -2639,11 +2624,11 @@
     "improve_foot": "Follow the 7-day plan, take it again — the score climbs.",
     "profile": {
       "bridge": "Your report, written for {type}:",
-      "offer_head": "Your IQ score & report — scored from your 30 answers",
+      "offer_head": "Your IQ score & report — scored from your 32 answers",
       "offer_personal": "Most of your dropped points are in {round}. The drill for it is inside.",
       "offer_personal_elite": "A close run. The report shows what is behind it.",
       "offer_hero_kicker": "Your IQ score",
-      "offer_hero_line": "The exact number your 30 answers add up to — revealed on the first page.",
+      "offer_hero_line": "The exact number your 32 answers add up to — revealed on the first page.",
       "offer_cards": [
         {
           "icon": "target",
@@ -2662,7 +2647,7 @@
         },
         {
           "icon": "plate",
-          "title": "30 answers, reviewed",
+          "title": "32 answers, reviewed",
           "sub": "The rule behind every one"
         }
       ],

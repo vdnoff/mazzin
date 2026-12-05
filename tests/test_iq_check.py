@@ -10,9 +10,9 @@ game:
 
   * The config loads the way the server loads it, and its static copy is the
     same bytes.
-  * Thirty scored steps, each with exactly one hit and the rest misses, all
-    of one domain; four agree/disagree steps and two about-you steps that
-    score nothing.
+  * Thirty-two scored steps, each with exactly one hit and the rest misses,
+    all of one domain; four agree/disagree steps and two about-you steps
+    that score nothing.
   * Every puzzle in the gallery's manifest is used exactly once, with its
     own art above its own six options, and the option the manifest calls
     correct is the one carrying the hit.
@@ -20,12 +20,20 @@ game:
     that was shown at that position, and the word and the number asked for
     later are the ones the reader was told to keep.
   * Every picture the config names is on disk.
-  * The copy keeps off the words this funnel may not use.
+  * The copy keeps off the words this funnel may not use, and counts the
+    same everywhere: thirty-eight questions, thirty-two answers scored.
 
 And the walk itself, in a real browser at 390x844 and 360x780: the intro,
 all thirty-eight steps with the right answer tapped on every scored one,
 every screen in between, and the result page — with no step needing a scroll
-to reach its last option, and one swipe event a step.
+to reach its last option, every answer piece shown whole and at least 96px
+square, and one swipe event a step.
+
+The picture steps stand on rules in mazzin.css that hang off
+`.stage:has(> .step-art)`, which only a step with art produces. The last
+part walks /kitchen and /brain twice — once on the stylesheet as it is and
+once with every rule that names `.step-art` taken out — and asserts the two
+walks are the same, box for box: those rules reach no funnel without art.
 
 Where this config departs from the brief it was written to, each because the
 engine on main has no such feature and this phase adds none:
@@ -38,23 +46,11 @@ engine on main has no such feature and this phase adds none:
   * The number to memorise comes after q23, not q22: one interstitial a
     step, and q22's is the checkpoint.
   * A digit-span screen holds four seconds, the ceiling for a screen that is
-    not a flash, and q07's fifth option is a digit that was not shown, since
-    its sequence has four.
-  * q02 and q03 are asked and not scored. The brief lists thirty-two scored
-    questions and fixes the count, the score arithmetic and the copy at
-    thirty; the two warm-up riddles are the ones left out.
+    not a flash.
   * The disclaimer's own sentence says "clinical", a word on the banned
     list. That sentence is the one place it may appear.
-
-Two checks in the walk are red until the stylesheet learns two things, and
-they are red on purpose — this phase may not touch the engine:
-
-  * A grid6 cell crops its picture to a landscape cell (`object-fit: cover`,
-    written for swatch boards). An answer piece is a square drawing, and
-    under the art about half of it is on screen: the six pieces cannot be
-    told apart. It needs the cell to show the whole picture.
-  * At 360x780, five text rows do not fit under the art (q21, q22), and a
-    step with art and a `sub` line runs past the screen (q34).
+  * q34's rule line stays in the step's `sub`: folded into the question it
+    takes three lines at 360x780, and the question is held to two.
 
 No database, no network, no key.
 
@@ -67,6 +63,7 @@ import re
 import socketserver
 import sys
 import threading
+import time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
@@ -118,6 +115,8 @@ check("the intro card, as written",
       and intro["chips"] == ["5 MINUTES", "NO SIGN-UP", "NO SUBSCRIPTION",
                              "INSTANT RESULT"]
       and intro["cta"] == "Start My IQ Test"
+      and intro["sub"] == "38 questions on patterns, numbers, logic and "
+      "memory. Your IQ score and cognitive profile at the end."
       and intro["foot_note"] == "For entertainment and educational purposes.")
 check("  and it carries the first word to memorise",
       "Cognitive" in intro["foot"] and "memorize" in intro["foot"].lower())
@@ -128,13 +127,13 @@ check("thirty-eight steps, and pairs_count says so",
       and [s["id"] for s in STEPS] == ["q%02d" % n for n in range(1, 39)])
 check("the swipe header",
       swipe["headline"] == "IQ Test"
-      and swipe["subtext"] == "36 questions. No sign-up."
+      and swipe["subtext"] == "38 questions. No sign-up."
       and swipe["hint"] == "Pick the answer that fits."
       and swipe["label_mode"] == "check" and swipe["round_pill"] is True)
-check("a counted kicker on the thirty-six questions, 1/2 and 2/2 after",
+check("a kicker counted n/38 straight through, the last two ABOUT YOU",
       [s["kicker"] for s in STEPS]
-      == ["QUESTION · %d/36" % n for n in range(1, 37)]
-      + ["ABOUT YOU · 1/2", "ABOUT YOU · 2/2"])
+      == ["QUESTION · %d/38" % n for n in range(1, 37)]
+      + ["ABOUT YOU · 37/38", "ABOUT YOU · 38/38"])
 
 print("\n--- the engine it is written for ---")
 ENGINE = read("static/js/engine.js")
@@ -173,15 +172,17 @@ def scored(step):
 
 
 SCORED = [s for s in STEPS if scored(s)]
-check("thirty scored steps", len(SCORED) == 30, len(SCORED))
-check("  and iq_score says thirty: 70 + 2.5 a hit reaches its ceiling of 145",
-      cfg["iq_score"] == {"base": 70, "per_hit": 2.5, "min": 70, "max": 145,
-                          "scored": 30, "sd": 15, "mean": 100,
+check("thirty-two scored steps", len(SCORED) == 32, len(SCORED))
+check("  and iq_score says so: 70 + 2.35 a hit, all 32 capped at 145",
+      cfg["iq_score"] == {"base": 70, "per_hit": 2.35, "min": 70, "max": 145,
+                          "scored": 32, "sd": 15, "mean": 100,
                           "domains": {"mem": "Memory", "log": "Logic",
                                       "pat": "Pattern", "num": "Numeric",
                                       "vrb": "Verbal"}}
-      and cfg["iq_score"]["base"] + 30 * cfg["iq_score"]["per_hit"]
-      == cfg["iq_score"]["max"])
+      and 0 <= cfg["iq_score"]["base"] + 32 * cfg["iq_score"]["per_hit"]
+      - cfg["iq_score"]["max"] < cfg["iq_score"]["per_hit"]
+      and cfg["iq_score"]["base"] + 31 * cfg["iq_score"]["per_hit"]
+      < cfg["iq_score"]["max"])
 bad = []
 for s in SCORED:
     ts = tags(s)
@@ -197,7 +198,7 @@ check("each scored step: one hit, the rest misses, all of one domain",
 per = dict((d, len([s for s in SCORED if tags(s)[0].startswith(d + "_")]))
            for d in DOMAINS)
 check("every domain has at least one scored step",
-      all(per.values()) and sum(per.values()) == 30, per)
+      all(per.values()) and sum(per.values()) == 32, per)
 LIKERT = {"q04": "lik_hands", "q10": "lik_3d", "q31": "lik_effort",
           "q35": "lik_detail"}
 by_id = dict((s["id"], s) for s in STEPS)
@@ -220,10 +221,13 @@ check("the two about-you steps carry age_* and edu_* only",
       and [i["tags"] for i in images(by_id["q38"])]
       == [["edu_%d" % n] for n in range(1, 6)])
 unscored = [s["id"] for s in STEPS if not scored(s)]
-check("what scores nothing: the four, the two, and the two warm-up riddles",
-      unscored == ["q02", "q03", "q04", "q10", "q31", "q35", "q37", "q38"]
-      and all(i["tags"] == ["warm"] for sid in ("q02", "q03")
-              for i in images(by_id[sid])), unscored)
+check("what scores nothing: the four and the two, and nothing else",
+      unscored == ["q04", "q10", "q31", "q35", "q37", "q38"], unscored)
+check("q02 scores verbal on 2nd, q03 pattern on 8",
+      [(i["label"], i["tags"]) for i in images(by_id["q02"])
+       if i["tags"][0].endswith("_hit")] == [("2nd", ["vrb_hit"])]
+      and [(i["label"], i["tags"]) for i in images(by_id["q03"])
+           if i["tags"][0].endswith("_hit")] == [("8", ["pat_hit"])])
 
 print("\n--- the manifest: every puzzle once, the right option the hit ---")
 MANIFEST = json.loads(read("scripts/galleries/iq_manifest.json"))
@@ -267,7 +271,7 @@ for e in MANIFEST:
 check("each step holds its puzzle's own options, the correct one the hit",
       not wrong, wrong)
 check("  texture, progression and latin score pattern; the rest logic",
-      per["pat"] == 11 and per["log"] == 9, per)
+      per["pat"] == 12 and per["log"] == 9 and per["vrb"] == 2, per)
 kick = [e for e in MANIFEST if e.get("kicker")]
 check("the one puzzle with a note of its own shows it under the question",
       len(kick) == 1 and BY_ART[kick[0]["art"]][0].get("sub")
@@ -281,9 +285,9 @@ print("\n--- the memory rounds can be won ---")
 INTER = cfg["interstitials"]
 after = dict((e["after_step"], e) for e in INTER)
 check("one screen between steps at most, in order",
-      len(after) == len(INTER) == 9
-      and [e["after_step"] for e in INTER] == [6, 7, 8, 11, 22, 23, 31, 34,
-                                               38], sorted(after))
+      len(after) == len(INTER) == 8
+      and [e["after_step"] for e in INTER] == [6, 7, 8, 11, 22, 23, 33, 38],
+      sorted(after))
 SPANS = (("q07", 6, 2, 4), ("q08", 7, 3, 5), ("q09", 8, 4, 6))
 for sid, anchor, position, length in SPANS:
     screen = after[anchor]
@@ -296,7 +300,9 @@ for sid, anchor, position, length in SPANS:
           and hit == [digits[position - 1]]
           and step["question"] == "What was the %s digit?"
           % {2: "2nd", 3: "3rd", 4: "4th"}[position]
-          and len({i["label"] for i in images(step)}) == 5
+          and {i["label"] for i in images(step)} <= set(digits)
+          and len({i["label"] for i in images(step)}) == min(length, 5)
+          and step["format"] == "text%d" % min(length, 5)
           and step["letters"] is True
           and screen["auto_advance_ms"] == 4000 and "cta" not in screen,
           [digits, hit])
@@ -313,15 +319,18 @@ check("q36 asks for the number shown after q23, which waits for its button",
       and [i["label"] for i in images(by_id["q36"])
            if i["tags"] == ["mem_hit"]] == ["4726"]
       and by_id["q36"]["format"] == "text4")
-check("one more word to keep after q34, on a screen that waits too",
-      after[34]["line"] == "Elephant" and after[34]["hold"] is True)
+check("nothing is given to memorise that is never asked for",
+      "Elephant" not in read("funnels/iq.json")
+      and [e["line"] for e in INTER if e.get("hold")] == ["4726"])
 check("the checkpoints, the last five and the close, as written",
       after[11]["line"].startswith("You're moving faster than most people")
       and after[11]["auto_advance_ms"] == 2600
       and after[22]["personal"]["axis"] == "pat"
       and sorted(after[22]["personal"]["lines"]) == ["pat_hit", "pat_miss"]
-      and after[31]["template"] == "almost"
-      and after[31]["line"] == "Only 5 questions left!"
+      and after[33]["template"] == "almost"
+      and after[33]["line"] == "Only 5 questions left!"
+      and after[33]["sub"].startswith("You've answered 87% ")
+      and round(100 * 33 / 38) == 87
       and after[38] == {"after_step": 38, "template": "almost",
                         "kicker": "Computing", "line": "All 38 in.",
                         "sub": "Calculating your IQ score…",
@@ -374,7 +383,7 @@ check("checkout: single page, express, consent asked and not pre-ticked",
       and co["product_name"] == "Your IQ Score & Cognitive Report"
       and co["kicker"] == "Your IQ score is ready"
       and co["title"] == "Your {style} Report"
-      and co["proof_line"] == "Scored from your 30 answers"
+      and co["proof_line"] == "Scored from your 32 answers"
       and co["cta_label"] == "Reveal my IQ score — {price}"
       and co["price_suffix"] == "one-time · no subscription"
       and co["trust"] == ["Secure via Stripe", "Instant delivery",
@@ -389,7 +398,7 @@ check("seven report sections, the first open and the rest locked",
           ("stand", "Where You Stand — vs your age and education group",
            "locked"),
           ("strengths", "5 Strengths & 2 Habits Holding You Back", "locked"),
-          ("answers", "Your 30 Answers, Reviewed", "locked"),
+          ("answers", "Your 32 Answers, Reviewed", "locked"),
           ("certificate", "Your Shareable Score Card", "locked"),
           ("plan", "Your 7-Day Sharpen Plan", "locked")])
 check("  each with a teaser and two preview lines",
@@ -438,6 +447,12 @@ check('"subscription" only ever as "no subscription"',
       not stray and copy.count("subscription")
       == copy.count("no subscription"), stray)
 
+counts = re.findall(r"\b(\d+) (questions?|answers?)\b", "\n".join(strings),
+                    re.I)
+check("every count says the same: 38 questions, 32 answers",
+      {(n, w.lower()) for n, w in counts if n in ("30", "32", "36", "38")}
+      == {("38", "questions"), ("32", "answers")}, counts)
+
 print("\n--- other funnels ---")
 check("no other funnel changed: this phase adds a config and nothing else",
       not [n for n in os.listdir(os.path.join(REPO, "funnels"))
@@ -474,7 +489,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path == "/api/pixel-config":
             return self._json({"pixel_id": None})
-        if path == "/iq":
+        if path in ("/iq", "/kitchen", "/brain"):
             self.path = "/static/funnel.html"
         elif not os.path.isfile(os.path.join(REPO, path.lstrip("/"))):
             missing.append(path)
@@ -536,6 +551,20 @@ STATE = """() => {
       return Math.round(100 * (b.width * b.height)
         / (i.naturalWidth * k * i.naturalHeight * k)) / 100; }),
     tones: all.map(c => (c.className.match(/tone-\\w+/) || [''])[0]),
+    sizes: all.map(c => { const b = c.getBoundingClientRect();
+      return [Math.round(b.width), Math.round(b.height)]; }),
+    ground: getComputedStyle(all[0]).backgroundColor,
+    capLines: (c => Math.round(c.getBoundingClientRect().height
+      / parseFloat(getComputedStyle(c).lineHeight)))(
+      document.querySelector('#swipe-caption')),
+    sub: (n => { if (!n || n.hidden) return null;
+      const b = n.getBoundingClientRect(), a = art
+        ? art.getBoundingClientRect() : null;
+      return { text: n.textContent, size: getComputedStyle(n).fontSize,
+               oneLine: b.height < 22 && n.scrollWidth <= n.clientWidth,
+               underArt: !!a && b.top >= a.bottom - 1,
+               overCards: b.bottom <= cards.getBoundingClientRect().top + 1 };
+    })(document.querySelector('.step-sub')),
     letters: all.map(c => (c.querySelector('.card-letter') || {})
       .textContent || ''),
     scrolls: cards.scrollHeight > cards.clientHeight + 1,
@@ -583,6 +612,8 @@ def walk(browser, width, height):
     no_fit = []
     art_bad = []
     cropped = []
+    small = []
+    long_q = []
     idle = 0
     while idle < 400:
         s = page.evaluate(STATE)
@@ -613,8 +644,25 @@ def walk(browser, width, height):
         if not fits:
             no_fit.append((step["id"], s["sh"], s["vh"], s["scrolls"],
                            s["boxes"][-1]))
-        if min(s["shown"]) < 0.95:
+        if min(s["shown"]) < 0.99:
             cropped.append((step["id"], min(s["shown"])))
+        if step["format"] == "grid6" and (
+                min(min(z) for z in s["sizes"]) < 96
+                or any(abs(z[0] - z[1]) > 1 for z in s["sizes"])
+                or s["ground"] != "rgb(250, 250, 247)"):
+            small.append((step["id"], s["sizes"][0], s["ground"]))
+        if step.get("art") and s["capLines"] > 2:
+            long_q.append((step["id"], s["capLines"]))
+        if step["id"] == "q11":
+            check("  q11: the measure below can tell the art rules are there",
+                  page.evaluate(SNAP)["same"] is False)
+        if step["id"] == "q34":
+            check("  q34: its rule is one 13px line between art and pieces",
+                  s["sub"] == {"text": step["sub"], "size": "13px",
+                               "oneLine": True, "underArt": True,
+                               "overCards": True}, s["sub"])
+        elif s["sub"] is not None:
+            long_q.append((step["id"], "sub"))
         want_art = step["art"]["img"] if step.get("art") else None
         if s["art"] != want_art or (want_art and not s["artLoaded"]):
             art_bad.append((step["id"], s["art"]))
@@ -638,11 +686,15 @@ def walk(browser, width, height):
           no_fit[:4])
     check("every answer piece is shown whole: a cropped piece is another piece",
           not cropped, "%d steps, e.g. %s" % (len(cropped), cropped[:3]))
+    check("every piece is a square of 96px or more, on the pale ground",
+          not small, small[:3])
+    check("a question over art is two lines at most; no stray sub line",
+          not long_q, long_q[:3])
     check("every step with art drew it, loaded; every other step drew none",
           not art_bad, art_bad[:4])
     wanted = [e["line"] for e in INTER]
     wanted[4] = after[22]["personal"]["lines"]["pat_hit"]["line"]
-    check("the nine screens between, in order, the fifth in its own words",
+    check("the eight screens between, in order, the fifth in its own words",
           seen_mid == wanted, seen_mid)
     page.wait_for_function(
         "() => { const a = document.querySelector('#analyzing');"
@@ -660,7 +712,7 @@ def walk(browser, width, height):
           and result["sw"] <= result["vw"]
           and any(s["name"] in result["text"] for s in STYLES),
           result["text"][:160])
-    check("  a run of thirty hits lands on the type with the most of them",
+    check("  a run of all hits lands on the type with the most of them",
           "The Pattern Seer" in result["text"], result["text"][:200])
     check("  the only files asked for and not found are the module's two",
           sorted(set(missing)) == ["/static/css/result_iq.css",
@@ -668,10 +720,10 @@ def walk(browser, width, height):
           sorted(set(missing)))
     names = [e.get("event") for e in events]
     swipes = [e for e in events if e.get("event") == "swipe"]
-    check("funnel_start, one swipe a step, nine interstitials, result_view",
+    check("funnel_start, one swipe a step, eight interstitials, result_view",
           names[0] == "funnel_start"
           and [e.get("step") for e in swipes] == list(range(1, 39))
-          and names.count("interstitial") == 9
+          and names.count("interstitial") == 8
           and names.count("result_view") == 1,
           [names.count(n) for n in ("funnel_start", "swipe", "interstitial",
                                     "result_view")])
@@ -682,6 +734,135 @@ def walk(browser, width, height):
     ctx.close()
 
 
+SNAP = """() => {
+  const stage = document.querySelector('.stage');
+  const cards = document.querySelector('#cards');
+  const box = n => { const b = n.getBoundingClientRect();
+    return [b.left, b.top, b.width, b.height].map(Math.round); };
+  const css = n => { const c = getComputedStyle(n);
+    return [c.objectFit, c.fontSize, c.order, c.backgroundColor,
+            c.display].join(' '); };
+  const cap = document.querySelector('#swipe-caption');
+  const snap = () => JSON.stringify({
+    stage: [...stage.children].map(n => n.tagName + '#' + n.id + '.'
+      + n.className + (n.hidden ? '[hidden]' : '') + ' ' + css(n)),
+    column: [...document.querySelector('#screen-swipe')
+      .querySelectorAll('*')].filter(n => !cards.contains(n))
+      .map(n => box(n).join(',')),
+    cards: cards.className + ' ' + box(cards).join(','),
+    boxes: [...cards.querySelectorAll('.card')].map(
+      n => box(n).join(',') + ' ' + css(n)),
+    pictures: [...cards.querySelectorAll('.card img')].map(
+      n => box(n).join(',') + ' ' + css(n)),
+    caption: box(cap).join(',') + ' ' + css(cap)
+  });
+  // The same step, twice: as the stylesheet draws it, and with every rule
+  // that names .step-art taken out of the sheet and then put back.
+  const held = [];
+  const strip = list => { for (let i = list.length - 1; i >= 0; i--) {
+    const r = list[i];
+    if (r.cssRules && r.cssRules.length && !r.selectorText) {
+      strip(r.cssRules);
+    } else if (r.selectorText && r.selectorText.includes('.step-art')) {
+      held.push([r.parentRule || r.parentStyleSheet, i, r.cssText]);
+      (r.parentRule || r.parentStyleSheet).deleteRule(i);
+    } } };
+  const withRules = snap();
+  const sheet = [...document.styleSheets].find(
+    x => x.href && x.href.includes('/static/css/mazzin.css'));
+  strip(sheet.cssRules);
+  const without = snap();
+  held.reverse().forEach(h => h[0].insertRule(h[2], h[1]));
+  return { same: withRules === without && snap() === withRules,
+           removed: held.length, cells: cards.querySelectorAll('.card').length,
+           art: document.querySelectorAll('.step-art').length,
+           format: cards.className };
+}"""
+
+
+def plain_walk(browser, slug, width, height, out):
+    """Walk a funnel tapping the first option of every step, one tick at a
+    time so several walks can share the clock. Each step is measured twice,
+    with and without the art rules; `out` collects what SNAP returns."""
+    ctx = browser.new_context(viewport={"width": width, "height": height},
+                              is_mobile=True, has_touch=True)
+    ctx.route(lambda url: not url.startswith(BASE), lambda r: r.abort())
+    page = ctx.new_page()
+    page.goto(BASE + "/" + slug)
+    page.wait_for_selector("#cards .card, .intro-cta", timeout=10000)
+    last = None
+    seen_at = None
+    ticks = 0
+    idle = 0
+    while idle < 500:
+        yield
+        ticks += 1
+        idle += 1
+        s = page.evaluate(STATE)
+        if s["screen"] == "result":
+            out["done"] = True
+            break
+        if s["screen"] == "intro":
+            page.locator(".intro-cta").click()
+            continue
+        if s["screen"] == "mid":
+            if s["cta"]:
+                page.locator("#mid-cta").click()
+            continue
+        key = (s.get("question"), tuple(s.get("labels") or ()))
+        if s["screen"] != "step" or key == last:
+            seen_at = None
+            continue
+        if seen_at != key:
+            # First sight of the step: give its entrance one more round.
+            seen_at = key
+            settle = ticks + 3
+            continue
+        if ticks < settle:
+            continue
+        out["steps"].append(page.evaluate(SNAP))
+        last = key
+        idle = 0
+        page.locator("#cards .card").first.click()
+    ctx.close()
+
+
+def regression(browser):
+    print("\n--- the art rules reach no other funnel: /kitchen and /brain ---")
+    sheet = re.sub(r"/\*.*?\*/", "", read("static/css/mazzin.css"),
+                   flags=re.S)
+    rules = [sel for sel in re.findall(r"([^{}]+)\{[^{}]*\}", sheet)
+             if ".step-art" in sel]
+    loose = [sel.strip() for sel in rules if not all(
+        ":has(> .step-art)" in part or part.strip().startswith(".step-art")
+        or ".step-art img" in part for part in sel.split(","))]
+    check("every rule for art needs a .step-art in the step to match",
+          len(rules) >= 12 and not loose, loose or len(rules))
+    runs = [(slug, steps, width, height, {"steps": [], "done": False})
+            for slug, steps in (("kitchen", 13), ("brain", 18))
+            for width, height in ((390, 844), (360, 780))]
+    walks = [plain_walk(browser, slug, width, height, out)
+             for slug, _, width, height, out in runs]
+    while walks:
+        for w in list(walks):
+            try:
+                next(w)
+            except StopIteration:
+                walks.remove(w)
+        time.sleep(0.1)
+    for slug, steps, width, height, out in runs:
+        got = out["steps"]
+        check("/%s at %dx%d: %d steps to the result, none of them with art"
+              % (slug, width, height, steps),
+              out["done"] and len(got) == steps
+              and not any(s["art"] for s in got), [len(got), out["done"]])
+        check("  each step measures the same with the art rules taken out",
+              got and all(s["same"] and s["removed"] == len(rules)
+                          for s in got),
+              [(i + 1, s["format"], s["removed"]) for i, s in enumerate(got)
+               if not s["same"] or s["removed"] != len(rules)][:4])
+
+
 def main():
     server = Server(("127.0.0.1", PORT), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -689,6 +870,7 @@ def main():
         browser = pw.chromium.launch(executable_path=CHROME)
         walk(browser, 390, 844)
         walk(browser, 360, 780)
+        regression(browser)
         browser.close()
     server.shutdown()
 
