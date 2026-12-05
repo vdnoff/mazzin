@@ -732,11 +732,11 @@
   // rather than naming a format, so a new one is an entry here plus the CSS
   // that lays it out. A step gets a format only by naming it, so a funnel
   // that names none of these renders the pair it always did.
-  var GRID_SIZE = { grid3: 3, grid4: 4, grid6: 6, grid12: 12, text4: 4, text6: 6 };
+  var GRID_SIZE = { grid3: 3, grid4: 4, grid6: 6, grid12: 12, text4: 4, text5: 5, text6: 6 };
   var GRID_NAMES = Object.keys(GRID_SIZE);
 
-  // The two formats whose cards are sentences rather than pictures: four or
-  // six full-width rows, stacked, each one the answer's own words. A quiz
+  // The formats whose cards are sentences rather than pictures: four, five
+  // or six full-width rows, stacked, each one the answer's own words. A quiz
   // whose answers are "Open the source and check it first" has nothing to
   // photograph, and a sentence drawn into an image is a sentence nobody's
   // screen reader, translator or text-size setting can reach.
@@ -746,7 +746,15 @@
   // puts inside the button and that there is no image to wait for. Opt-in by
   // name: a step that does not ask for one draws exactly what it drew before
   // these existed.
-  var TEXT_FORMATS = { text4: true, text6: true };
+  var TEXT_FORMATS = { text4: true, text5: true, text6: true };
+
+  // A colour a text answer may carry: `"tone": "pos" | "mid" | "neg"` on the
+  // card, drawn as a tinted row. It says which way an answer leans where the
+  // step is a scale ("Often" to "Never") and changes nothing else — the tap,
+  // the tick and the chosen ring are every other row's. Opt-in by name: a
+  // card that names none, or names something not in this table, gets no
+  // class at all.
+  var TONES = { pos: true, mid: true, neg: true };
 
   function isTextStep(st) {
     return !!TEXT_FORMATS[stepFormat(st)];
@@ -962,6 +970,66 @@
       ? shownPairs[index] : null;
   }
 
+  // --- a step's stimulus image ---------------------------------------------
+  //
+  // A step may carry `"art": { "img": "/static/…", "alt": "…" }`: one picture
+  // the question is about — a figure to complete, a sequence to continue —
+  // drawn between the question and the answers. It is not an answer: it is
+  // not a button, it takes no tap and no focus, and nothing about it is
+  // tracked. Opt-in by name: a step that names none has no node for it, and
+  // a funnel in which no step names one never builds the node at all.
+  //
+  // Only a path under this site's own /static/ is drawn. The config is a
+  // public file, and an address anywhere else would be a request to somebody
+  // else's server from every reader's phone.
+  var ART_RE = /^\/static\/[A-Za-z0-9_\-\/.]{1,200}\.(?:webp|png|jpe?g|svg)$/;
+
+  function stepArt(st) {
+    var art = st && st.art;
+    if (!art || typeof art !== "object") return null;
+    if (typeof art.img !== "string" || !ART_RE.test(art.img)
+        || art.img.indexOf("..") !== -1) return null;
+    return { img: art.img, alt: typeof art.alt === "string" ? art.alt : "" };
+  }
+
+  // The step's cards and, where it has one, its art: the list the two
+  // waits below are handed, so the picture is warm and decoded with the
+  // cards rather than a round trip of its own when the step opens. A step
+  // without art gets back the very list it passed in.
+  function withArt(items, index) {
+    var art = stepArt(stepAt(index));
+    return art ? items.concat([{ img: art.img }]) : items;
+  }
+
+  // One node, made the first time a step asks and reused after: the source
+  // and the words are swapped, and it is taken out of the document on a step
+  // that has none, so such a step holds exactly the nodes it always held.
+  function setStepArt(st) {
+    var art = stepArt(st);
+    if (!art) {
+      if (el.stepArt && el.stepArt.parentNode) {
+        el.stepArt.parentNode.removeChild(el.stepArt);
+      }
+      return;
+    }
+    if (!el.stage || !el.cards) return;
+    if (!el.stepArt) {
+      el.stepArt = elm("figure", "step-art");
+      el.stepArtImg = document.createElement("img");
+      el.stepArtImg.decoding = "sync";
+      el.stepArtImg.draggable = false;
+      el.stepArt.appendChild(el.stepArtImg);
+    }
+    if (el.stepArtImg.getAttribute("src") !== art.img) {
+      el.stepArtImg.setAttribute("src", art.img);
+    }
+    el.stepArtImg.alt = art.alt;
+    if (el.stepArt.parentNode !== el.cards.parentNode
+        || el.stepArt.nextSibling !== el.cards) {
+      el.cards.parentNode.insertBefore(el.stepArt, el.cards);
+    }
+  }
+
   // --- preloading ----------------------------------------------------------
 
   function preload(src) {
@@ -1070,6 +1138,9 @@
     }
     var st = stepAt(index);
     if (!st) return;
+    // The next step's art, with the next step's cards.
+    var art = stepArt(st);
+    if (art) preload(art.img);
     if (st.adaptive) {
       pairsOf(st).forEach(function (p) {
         (p.images || []).forEach(function (g) { preload(g.img); });
@@ -1098,6 +1169,9 @@
     // and the tap are the same as every other card's.
     if (isTextStep(stepAt(step))) {
       card.className = "card is-text";
+      if (typeof item.tone === "string" && TONES[item.tone] === true) {
+        card.className += " tone-" + item.tone;
+      }
       var words_ = document.createElement("span");
       words_.className = "card-text";
       words_.setAttribute("aria-hidden", "true");   // the button already says it
@@ -1238,6 +1312,7 @@
     setStepKicker(st);
     setCaption((st && st.question) || "");
     setStepExtras(st);
+    setStepArt(st);
     renderProgress();
     prepareNext();
   }
@@ -2317,7 +2392,7 @@
   function advance() {
     var next = step >= cfg.swipe.pairs_count ? null : pairFor(step);
     if (!next) { picking = false; startResult(); return; }
-    whenDecoded(next, function () {
+    whenDecoded(withArt(next, step), function () {
       pair = next;
       renderStep();
       show("screen-swipe");
@@ -8914,11 +8989,11 @@
     if (hasIntro()) {
       // The frames warm while the card is being read, so the first question
       // is on screen the moment the button is pressed rather than after it.
-      preloadPair(pair, function () {});
+      preloadPair(withArt(pair, 0), function () {});
       showIntro(renderStep);
       return;
     }
-    preloadPair(pair, renderStep);
+    preloadPair(withArt(pair, 0), renderStep);
   }
 
   // The header line, with the part that names the saving lifted into the
