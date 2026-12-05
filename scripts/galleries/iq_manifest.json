@@ -1,0 +1,373 @@
+[
+  {
+    "id": "v01",
+    "family": "texture",
+    "difficulty": "easy",
+    "art": "/static/galleries/iq/v01_art.webp",
+    "options": [
+      "/static/galleries/iq/v01_o1.webp",
+      "/static/galleries/iq/v01_o2.webp",
+      "/static/galleries/iq/v01_o3.webp",
+      "/static/galleries/iq/v01_o4.webp",
+      "/static/galleries/iq/v01_o5.webp",
+      "/static/galleries/iq/v01_o6.webp"
+    ],
+    "correct": 3,
+    "rule": "the pattern of dots carries on unbroken",
+    "answer_text": "evenly spaced solid dots, in line with the rest"
+  },
+  {
+    "id": "v02",
+    "family": "texture",
+    "difficulty": "easy",
+    "art": "/static/galleries/iq/v02_art.webp",
+    "options": [
+      "/static/galleries/iq/v02_o1.webp",
+      "/static/galleries/iq/v02_o2.webp",
+      "/static/galleries/iq/v02_o3.webp",
+      "/static/galleries/iq/v02_o4.webp",
+      "/static/galleries/iq/v02_o5.webp",
+      "/static/galleries/iq/v02_o6.webp"
+    ],
+    "correct": 1,
+    "rule": "the diagonal stripes carry on unbroken",
+    "answer_text": "stripes at the same slant, spacing and thickness, lined up with the rest"
+  },
+  {
+    "id": "v03",
+    "family": "progression",
+    "difficulty": "easy",
+    "art": "/static/galleries/iq/v03_art.webp",
+    "options": [
+      "/static/galleries/iq/v03_o1.webp",
+      "/static/galleries/iq/v03_o2.webp",
+      "/static/galleries/iq/v03_o3.webp",
+      "/static/galleries/iq/v03_o4.webp",
+      "/static/galleries/iq/v03_o5.webp",
+      "/static/galleries/iq/v03_o6.webp"
+    ],
+    "correct": 5,
+    "rule": "across each row the count goes 1, 2, 3",
+    "answer_text": "three full triangles"
+  },
+  {
+    "id": "v04",
+    "family": "texture",
+    "difficulty": "easy",
+    "art": "/static/galleries/iq/v04_art.webp",
+    "options": [
+      "/static/galleries/iq/v04_o1.webp",
+      "/static/galleries/iq/v04_o2.webp",
+      "/static/galleries/iq/v04_o3.webp",
+      "/static/galleries/iq/v04_o4.webp",
+      "/static/galleries/iq/v04_o5.webp",
+      "/static/galleries/iq/v04_o6.webp"
+    ],
+    "correct": 2,
+    "rule": "the pattern of hollow diamonds carries on unbroken",
+    "answer_text": "hollow diamonds at the same spacing and size"
+  },
+  {
+    "id": "v05",
+    "family": "progression",
+    "difficulty": "easy",
+    "art": "/static/galleries/iq/v05_art.webp",
+    "options": [
+      "/static/galleries/iq/v05_o1.webp",
+      "/static/galleries/iq/v05_o2.webp",
+      "/static/galleries/iq/v05_o3.webp",
+      "/static/galleries/iq/v05_o4.webp",
+      "/static/galleries/iq/v05_o5.webp",
+      "/static/galleries/iq/v05_o6.webp"
+    ],
+    "correct": 6,
+    "rule": "across each row the shape grows: small, medium, large",
+    "answer_text": "the large diamond"
+  },
+  {
+    "id": "v06",
+    "family": "progression",
+    "difficulty": "easy",
+    "art": "/static/galleries/iq/v06_art.webp",
+    "options": [
+      "/static/galleries/iq/v06_o1.webp",
+      "/static/galleries/iq/v06_o2.webp",
+      "/static/galleries/iq/v06_o3.webp",
+      "/static/galleries/iq/v06_o4.webp",
+      "/static/galleries/iq/v06_o5.webp",
+      "/static/galleries/iq/v06_o6.webp"
+    ],
+    "correct": 4,
+    "rule": "across each row the shape turns an eighth of a turn each time",
+    "answer_text": "the full arrow pointing right"
+  },
+  {
+    "id": "v07",
+    "family": "latin",
+    "difficulty": "medium",
+    "art": "/static/galleries/iq/v07_art.webp",
+    "options": [
+      "/static/galleries/iq/v07_o1.webp",
+      "/static/galleries/iq/v07_o2.webp",
+      "/static/galleries/iq/v07_o3.webp",
+      "/static/galleries/iq/v07_o4.webp",
+      "/static/galleries/iq/v07_o5.webp",
+      "/static/galleries/iq/v07_o6.webp"
+    ],
+    "correct": 4,
+    "rule": "each row and each column holds each shape and each fill once",
+    "answer_text": "the full pentagon"
+  },
+  {
+    "id": "v08",
+    "family": "progression",
+    "difficulty": "medium",
+    "art": "/static/galleries/iq/v08_art.webp",
+    "options": [
+      "/static/galleries/iq/v08_o1.webp",
+      "/static/galleries/iq/v08_o2.webp",
+      "/static/galleries/iq/v08_o3.webp",
+      "/static/galleries/iq/v08_o4.webp",
+      "/static/galleries/iq/v08_o5.webp",
+      "/static/galleries/iq/v08_o6.webp"
+    ],
+    "correct": 2,
+    "rule": "across each row one more shape is added, and each row starts one higher",
+    "answer_text": "five full diamonds"
+  },
+  {
+    "id": "v09",
+    "family": "mirror",
+    "difficulty": "medium",
+    "art": "/static/galleries/iq/v09_art.webp",
+    "options": [
+      "/static/galleries/iq/v09_o1.webp",
+      "/static/galleries/iq/v09_o2.webp",
+      "/static/galleries/iq/v09_o3.webp",
+      "/static/galleries/iq/v09_o4.webp",
+      "/static/galleries/iq/v09_o5.webp",
+      "/static/galleries/iq/v09_o6.webp"
+    ],
+    "correct": 6,
+    "rule": "the second cell of each row is the first one in a mirror",
+    "answer_text": "the half-filled pentagon, mirrored"
+  },
+  {
+    "id": "v10",
+    "family": "latin",
+    "difficulty": "medium",
+    "art": "/static/galleries/iq/v10_art.webp",
+    "options": [
+      "/static/galleries/iq/v10_o1.webp",
+      "/static/galleries/iq/v10_o2.webp",
+      "/static/galleries/iq/v10_o3.webp",
+      "/static/galleries/iq/v10_o4.webp",
+      "/static/galleries/iq/v10_o5.webp",
+      "/static/galleries/iq/v10_o6.webp"
+    ],
+    "correct": 1,
+    "rule": "each row and each column holds each shape and each fill once",
+    "answer_text": "the full cross"
+  },
+  {
+    "id": "v11",
+    "family": "mirror",
+    "difficulty": "medium",
+    "art": "/static/galleries/iq/v11_art.webp",
+    "options": [
+      "/static/galleries/iq/v11_o1.webp",
+      "/static/galleries/iq/v11_o2.webp",
+      "/static/galleries/iq/v11_o3.webp",
+      "/static/galleries/iq/v11_o4.webp",
+      "/static/galleries/iq/v11_o5.webp",
+      "/static/galleries/iq/v11_o6.webp"
+    ],
+    "correct": 3,
+    "rule": "each cell is the one before it turned a quarter turn, reading left to right and on to the next row",
+    "answer_text": "the half-filled arrow pointing up"
+  },
+  {
+    "id": "v12",
+    "family": "progression",
+    "difficulty": "medium",
+    "art": "/static/galleries/iq/v12_art.webp",
+    "options": [
+      "/static/galleries/iq/v12_o1.webp",
+      "/static/galleries/iq/v12_o2.webp",
+      "/static/galleries/iq/v12_o3.webp",
+      "/static/galleries/iq/v12_o4.webp",
+      "/static/galleries/iq/v12_o5.webp",
+      "/static/galleries/iq/v12_o6.webp"
+    ],
+    "correct": 5,
+    "rule": "across each row the half-filled shape turns an eighth of a turn each time",
+    "answer_text": "the half-filled triangle pointing right"
+  },
+  {
+    "id": "v13",
+    "family": "latin",
+    "difficulty": "medium",
+    "art": "/static/galleries/iq/v13_art.webp",
+    "options": [
+      "/static/galleries/iq/v13_o1.webp",
+      "/static/galleries/iq/v13_o2.webp",
+      "/static/galleries/iq/v13_o3.webp",
+      "/static/galleries/iq/v13_o4.webp",
+      "/static/galleries/iq/v13_o5.webp",
+      "/static/galleries/iq/v13_o6.webp"
+    ],
+    "correct": 2,
+    "rule": "each row and each column holds each shape and each fill once",
+    "answer_text": "the half-filled star"
+  },
+  {
+    "id": "v14",
+    "family": "mirror",
+    "difficulty": "medium",
+    "art": "/static/galleries/iq/v14_art.webp",
+    "options": [
+      "/static/galleries/iq/v14_o1.webp",
+      "/static/galleries/iq/v14_o2.webp",
+      "/static/galleries/iq/v14_o3.webp",
+      "/static/galleries/iq/v14_o4.webp",
+      "/static/galleries/iq/v14_o5.webp",
+      "/static/galleries/iq/v14_o6.webp"
+    ],
+    "correct": 6,
+    "rule": "across each row the arrow turns a quarter turn, and each row starts a quarter turn further on",
+    "answer_text": "the full arrow pointing up"
+  },
+  {
+    "id": "v15",
+    "family": "mirror",
+    "difficulty": "hard",
+    "art": "/static/galleries/iq/v15_art.webp",
+    "options": [
+      "/static/galleries/iq/v15_o1.webp",
+      "/static/galleries/iq/v15_o2.webp",
+      "/static/galleries/iq/v15_o3.webp",
+      "/static/galleries/iq/v15_o4.webp",
+      "/static/galleries/iq/v15_o5.webp",
+      "/static/galleries/iq/v15_o6.webp"
+    ],
+    "correct": 1,
+    "rule": "the second cell is the first in a mirror; the third is the second turned a quarter turn",
+    "answer_text": "the half-filled pentagon, mirrored and upright"
+  },
+  {
+    "id": "v16",
+    "family": "overlay",
+    "difficulty": "hard",
+    "art": "/static/galleries/iq/v16_art.webp",
+    "options": [
+      "/static/galleries/iq/v16_o1.webp",
+      "/static/galleries/iq/v16_o2.webp",
+      "/static/galleries/iq/v16_o3.webp",
+      "/static/galleries/iq/v16_o4.webp",
+      "/static/galleries/iq/v16_o5.webp",
+      "/static/galleries/iq/v16_o6.webp"
+    ],
+    "correct": 4,
+    "rule": "the third cell is the first two laid over each other",
+    "answer_text": "the square with a line across it, a diagonal and a centre dot"
+  },
+  {
+    "id": "v17",
+    "family": "count",
+    "difficulty": "hard",
+    "art": "/static/galleries/iq/v17_art.webp",
+    "options": [
+      "/static/galleries/iq/v17_o1.webp",
+      "/static/galleries/iq/v17_o2.webp",
+      "/static/galleries/iq/v17_o3.webp",
+      "/static/galleries/iq/v17_o4.webp",
+      "/static/galleries/iq/v17_o5.webp",
+      "/static/galleries/iq/v17_o6.webp"
+    ],
+    "correct": 3,
+    "rule": "the shape changes by column and the count by row",
+    "answer_text": "three full arrows pointing up"
+  },
+  {
+    "id": "v18",
+    "family": "overlay",
+    "difficulty": "hard",
+    "art": "/static/galleries/iq/v18_art.webp",
+    "options": [
+      "/static/galleries/iq/v18_o1.webp",
+      "/static/galleries/iq/v18_o2.webp",
+      "/static/galleries/iq/v18_o3.webp",
+      "/static/galleries/iq/v18_o4.webp",
+      "/static/galleries/iq/v18_o5.webp",
+      "/static/galleries/iq/v18_o6.webp"
+    ],
+    "correct": 5,
+    "rule": "the third cell is the first two laid over each other; a line they share is drawn once",
+    "answer_text": "the ring with both diagonals and an upright line"
+  },
+  {
+    "id": "v19",
+    "family": "count",
+    "difficulty": "hard",
+    "art": "/static/galleries/iq/v19_art.webp",
+    "options": [
+      "/static/galleries/iq/v19_o1.webp",
+      "/static/galleries/iq/v19_o2.webp",
+      "/static/galleries/iq/v19_o3.webp",
+      "/static/galleries/iq/v19_o4.webp",
+      "/static/galleries/iq/v19_o5.webp",
+      "/static/galleries/iq/v19_o6.webp"
+    ],
+    "correct": 2,
+    "rule": "the shape changes by column and the count by row",
+    "answer_text": "four empty triangles"
+  },
+  {
+    "id": "v20",
+    "family": "overlay",
+    "difficulty": "hard",
+    "art": "/static/galleries/iq/v20_art.webp",
+    "options": [
+      "/static/galleries/iq/v20_o1.webp",
+      "/static/galleries/iq/v20_o2.webp",
+      "/static/galleries/iq/v20_o3.webp",
+      "/static/galleries/iq/v20_o4.webp",
+      "/static/galleries/iq/v20_o5.webp",
+      "/static/galleries/iq/v20_o6.webp"
+    ],
+    "correct": 6,
+    "rule": "the third cell is the first two laid over each other, and a line they share cancels out",
+    "answer_text": "the ring with an upright line and one diagonal",
+    "kicker": "Here a line that appears in both cells cancels out."
+  },
+  {
+    "id": "n01",
+    "family": "number",
+    "art": "/static/galleries/iq/n01_art.webp",
+    "answer": 10,
+    "options_text": [
+      "8",
+      "9",
+      "10",
+      "12",
+      "14"
+    ],
+    "correct": 3,
+    "rule": "each step right, and each step down, adds two"
+  },
+  {
+    "id": "n02",
+    "family": "number",
+    "art": "/static/galleries/iq/n02_art.webp",
+    "answer": 14,
+    "options_text": [
+      "11",
+      "12",
+      "14",
+      "15",
+      "16"
+    ],
+    "correct": 3,
+    "rule": "the third number in each row is the first two added together"
+  }
+]
