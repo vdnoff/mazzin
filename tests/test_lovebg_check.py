@@ -972,7 +972,7 @@ check("  three frames with three colours each, on disk",
           and os.path.isfile(os.path.join(ROOT, i["img"].lstrip("/")))
           for i in GENDER["pairs"][0]["images"]))
 check("the engine knows the format, by that name and no other new one",
-      "var GRID_SIZE = { grid3: 3, grid4: 4, grid6: 6, grid12: 12, text4: 4, text6: 6 };"
+      "var GRID_SIZE = { grid3: 3, grid4: 4, grid6: 6, grid12: 12, text4: 4, text5: 5, text6: 6 };"
       in ENGINE_JS)
 check("  and the sheet lays it out: one row of three, the badge stepped down",
       ".cards.is-grid3 {" in CSS
@@ -992,7 +992,7 @@ check("  and /api/track accepts a three-image shown list",
       and tracking.SHOWN_SIZES == frozenset((2, 3, 4, 6, 12)))
 check("  no other funnel names the format",
       not [f for f in os.listdir(os.path.join(ROOT, "funnels"))
-           if not f.startswith("love-zodiac-bg")
+           if not f.startswith("love-zodiac-bg") and f.endswith(".json")
            and '"grid3"' in open(os.path.join(ROOT, "funnels", f),
                                 encoding="utf-8").read()])
 # The three-up's cells are the sign grid's width — about 112px at 390px —

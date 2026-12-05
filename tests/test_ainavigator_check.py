@@ -501,7 +501,8 @@ STEP_KEYS = ("title", "title_kicker", "foot", "chip", "sub", "letters",
              "icon", "progress_label", "why")
 no_feedback = []
 for name in sorted(os.listdir(os.path.join(ROOT, "funnels"))):
-    if name in OWN_FILES:
+    # Files only: funnels/rsoc/ is a directory of another engine's configs.
+    if name in OWN_FILES or not name.endswith(".json"):
         continue
     other = json.loads(read("funnels/" + name))
     swipe = other.get("swipe") or {}
@@ -826,7 +827,7 @@ check("no string puts a currency figure on what anybody earns",
 print("\n--- the text formats, in the engine ---")
 check("text4 and text6 are sizes in the engine's own table",
       GRID_SIZE.get("text4") == 4 and GRID_SIZE.get("text6") == 6
-      and TEXT_FORMATS == {"text4", "text6"})
+      and TEXT_FORMATS == {"text4", "text5", "text6"})
 check("  beside the picture formats, which are what they were",
       {k: GRID_SIZE[k] for k in ("grid3", "grid4", "grid6", "grid12")}
       == {"grid3": 3, "grid4": 4, "grid6": 6, "grid12": 12})
@@ -855,21 +856,22 @@ check("the swipe event is the one every step sends",
       "shown: picked.images.map(function (g) { return g.id; })," in ENGINE
       and "chosen: item.id" in ENGINE)
 check("the sheet stacks the rows: 56px at least, 16px type, wrapping",
-      ".cards.is-text4,\n.cards.is-text6 {" in MAZZIN_CSS
+      ".cards.is-text4,\n.cards.is-text5,\n.cards.is-text6 {" in MAZZIN_CSS
       and "min-height: 56px;" in MAZZIN_CSS.split(".card.is-text {", 1)[1]
       .split("}", 1)[0]
       and "font-size: 16px;" in MAZZIN_CSS.split(
           ".card.is-text .card-text {", 1)[1].split("}", 1)[0]
       and "overflow-wrap: break-word;" in MAZZIN_CSS.split(
           ".card.is-text .card-text {", 1)[1].split("}", 1)[0])
-sheet_tail = MAZZIN_CSS.split("/* --- text answers: `text4` and `text6`", 1)
+sheet_tail = MAZZIN_CSS.split(
+    "/* --- text answers: `text4`, `text5` and `text6`", 1)
 selectors = re.findall(r"^([^\s/@}][^{]*)\{", sheet_tail[1], re.M)
 check("  and every rule added for them is scoped to them",
       len(sheet_tail) == 2 and selectors
       and all(re.search(r"is-text", sel) for sel in selectors),
       str([s for s in selectors if "is-text" not in s]))
 other = [name for name in sorted(os.listdir(os.path.join(ROOT, "funnels")))
-         if name not in OWN_FILES
+         if name not in OWN_FILES and name.endswith(".json")
          and re.search(r'"format": "text\d"', read("funnels/" + name))]
 check("no other funnel names a text format", not other, str(other))
 
@@ -1046,7 +1048,7 @@ check("  and the lines a reader sees pass the banned scan",
                if any(re.search(p, text, re.I) for p in BANNED)])
 check("no other funnel carries the block",
       not [n for n in os.listdir(os.path.join(ROOT, "funnels"))
-           if n not in OWN_FILES
+           if n not in OWN_FILES and n.endswith(".json")
            and "rsoc" in json.loads(read("funnels/" + n))])
 
 print("\n--- the partner articles: the identifiers ---")
@@ -1171,7 +1173,8 @@ check("focus is the file it was",
       and FOCUS["result_module"] == "/static/js/result_focus.js")
 check("no other config names this funnel's module or its sheet",
       not [n for n in os.listdir(os.path.join(ROOT, "funnels"))
-           if n not in OWN_FILES and "result_ai" in read("funnels/" + n)])
+           if n not in OWN_FILES and n.endswith(".json")
+           and "result_ai" in read("funnels/" + n)])
 check("result_focus.js and result_brain.js know nothing of it",
       "result_ai" not in read("static/js/result_focus.js")
       and "result_ai" not in read("static/js/result_brain.js")

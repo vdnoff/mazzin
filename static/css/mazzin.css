@@ -5256,21 +5256,64 @@ body.theme-brain .mid.is-flash .mz-timer { margin: 18px auto 16px; }
 .tile-out i:first-child { transform: rotate(45deg); }
 .tile-out i:last-child { transform: rotate(-45deg); }
 
-/* --- text answers: `text4` and `text6` -------------------------------------- */
+/* --- a step's stimulus image: `step.art` ------------------------------------ */
 
-/* A step whose answers are sentences. Four or six full-width rows, stacked,
+/* One picture the question is about, between the question and the answers.
+   Opt-in: engine.js builds `.step-art` only for a step that names an `art`,
+   so a funnel in which no step does matches none of this.
+
+   The whole picture is always shown (`contain`), never cropped: it is the
+   thing being asked about. It may take up to 42% of the screen's height over
+   a picture grid and 34% over text rows, which need the room more. */
+.step-art {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: 0 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.step-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 42vh;
+  object-fit: contain;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+.stage:has(> .cards.is-text4) .step-art img,
+.stage:has(> .cards.is-text5) .step-art img,
+.stage:has(> .cards.is-text6) .step-art img { max-height: 34vh; }
+
+/* Six cells under a picture: the grid gives up its floor so all three rows
+   stay on screen beneath the art, rather than holding a height that would
+   push the last row below the fold. Only where art is present. */
+.stage:has(> .step-art) .cards.is-grid6 {
+  min-height: min(52vw, 24vh);
+}
+
+/* --- text answers: `text4`, `text5` and `text6` ----------------------------- */
+
+/* A step whose answers are sentences. Four, five or six full-width rows, stacked,
    each a button holding the answer's own words — nothing to crop, nothing to
    decode, and the type follows the reader's text size like any other text.
 
    Opt-in by format name, and every rule here hangs off `.is-text4`,
-   `.is-text6` or `.card.is-text`, three classes engine.js puts on nothing
-   else. A funnel that names neither format matches none of this.
+   `.is-text5`, `.is-text6` or `.card.is-text`, classes engine.js puts on
+   nothing else. A funnel that names none of the formats matches none of this.
 
    The row is the elastic part of the column on every other format, sized to
    fill the screen with pictures. Here it is as tall as its sentences and no
    taller, starts under the question, and scrolls inside itself on the one
    phone short enough for six two-line answers not to fit. */
 .cards.is-text4,
+.cards.is-text5,
 .cards.is-text6 {
   display: flex;
   flex-direction: column;
@@ -5285,6 +5328,7 @@ body.theme-brain .mid.is-flash .mz-timer { margin: 18px auto 16px; }
   padding: 4px 6px 8px;
 }
 
+.cards.is-text5 { gap: 10px; }
 .cards.is-text6 { gap: 8px; }
 
 .card.is-text {
@@ -5307,6 +5351,14 @@ body.theme-brain .mid.is-flash .mz-timer { margin: 18px auto 16px; }
 }
 
 .card.is-text::after { border-radius: 14px; }
+
+/* Five rows are one more than four at the same gap: a little off each row's
+   padding is what lets five two-line answers stand under a three-line
+   question on a 360x780 phone without the column scrolling. */
+.cards.is-text5 .card.is-text {
+  min-height: 52px;
+  padding: 11px 16px;
+}
 
 .card.is-text .card-text {
   flex: 1 1 auto;
@@ -5344,11 +5396,19 @@ body.theme-brain .mid.is-flash .mz-timer { margin: 18px auto 16px; }
    31px a ninety-character question is five lines and the answers start below
    the fold. */
 .stage:has(> .cards.is-text4) .caption,
+.stage:has(> .cards.is-text5) .caption,
 .stage:has(> .cards.is-text6) .caption {
   font-size: 23px;
   line-height: 1.2;
   text-wrap: pretty;
 }
+
+/* A tinted row, where the card names a tone: which way an answer leans on a
+   step that is a scale. Ground and edge only — the words keep their colour,
+   and the chosen ring and lift land on top exactly as on a plain row. */
+.card.is-text.tone-pos { background: #EDF8F1; border-color: #BFE3CC; }
+.card.is-text.tone-mid { background: #FFF8E6; border-color: #F3DFA0; }
+.card.is-text.tone-neg { background: #FDEEEE; border-color: #F0C2C2; }
 
 /* The brain theme's own blue, where a funnel on that theme uses the format:
    the ring is `--accent` everywhere else and this keeps it the round's. */
