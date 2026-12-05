@@ -5264,7 +5264,8 @@ body.theme-brain .mid.is-flash .mz-timer { margin: 18px auto 16px; }
 
    The whole picture is always shown (`contain`), never cropped: it is the
    thing being asked about. It may take up to 42% of the screen's height over
-   a picture grid and 34% over text rows, which need the room more. */
+   a pair, and less over six pieces or text rows, which need the room more:
+   the figures are with those formats' rules below. */
 .step-art {
   flex: 0 0 auto;
   display: flex;
