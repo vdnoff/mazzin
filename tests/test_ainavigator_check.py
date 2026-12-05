@@ -502,7 +502,8 @@ STEP_KEYS = ("title", "title_kicker", "foot", "chip", "sub", "letters",
 no_feedback = []
 for name in sorted(os.listdir(os.path.join(ROOT, "funnels"))):
     # Files only: funnels/rsoc/ is a directory of another engine's configs.
-    if name in OWN_FILES or not name.endswith(".json"):
+    # iq.json came later and opts into the intro's foot note by name.
+    if name in OWN_FILES or name == "iq.json" or not name.endswith(".json"):
         continue
     other = json.loads(read("funnels/" + name))
     swipe = other.get("swipe") or {}
@@ -857,7 +858,7 @@ check("the swipe event is the one every step sends",
       and "chosen: item.id" in ENGINE)
 check("the sheet stacks the rows: 56px at least, 16px type, wrapping",
       ".cards.is-text4,\n.cards.is-text5,\n.cards.is-text6 {" in MAZZIN_CSS
-      and "min-height: 56px;" in MAZZIN_CSS.split(".card.is-text {", 1)[1]
+      and "min-height: 56px;" in MAZZIN_CSS.split("\n.card.is-text {", 1)[1]
       .split("}", 1)[0]
       and "font-size: 16px;" in MAZZIN_CSS.split(
           ".card.is-text .card-text {", 1)[1].split("}", 1)[0]
@@ -873,7 +874,8 @@ check("  and every rule added for them is scoped to them",
 other = [name for name in sorted(os.listdir(os.path.join(ROOT, "funnels")))
          if name not in OWN_FILES and name.endswith(".json")
          and re.search(r'"format": "text\d"', read("funnels/" + name))]
-check("no other funnel names a text format", not other, str(other))
+check("the one other funnel naming a text format is iq, which came later",
+      other in ([], ["iq.json"]), str(other))
 
 print("\n--- the result module ---")
 check("it registers the two halves engine.js loads",
