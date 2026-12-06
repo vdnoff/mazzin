@@ -747,3 +747,6 @@ bottom.
 
 ## 2026-12-06 — claude/iq-config
 - iq: funnel config + art-aware grid6/text5 styling
+
+## 2026-12-06 — claude/iq-result
+- iq: result/paywall module + live activity ticker
