@@ -5264,7 +5264,8 @@ body.theme-brain .mid.is-flash .mz-timer { margin: 18px auto 16px; }
 
    The whole picture is always shown (`contain`), never cropped: it is the
    thing being asked about. It may take up to 42% of the screen's height over
-   a picture grid and 34% over text rows, which need the room more. */
+   a pair, and less over six pieces or text rows, which need the room more:
+   the figures are with those formats' rules below. */
 .step-art {
   flex: 0 0 auto;
   display: flex;
@@ -5287,16 +5288,91 @@ body.theme-brain .mid.is-flash .mz-timer { margin: 18px auto 16px; }
   user-select: none;
 }
 
+/* Text rows under a picture. The art gives up height first, then the rows a
+   little of their padding, and the question is held to two lines: on a
+   360x780 phone that is what keeps the fifth row on screen with nothing to
+   scroll inside the list. */
 .stage:has(> .cards.is-text4) .step-art img,
 .stage:has(> .cards.is-text5) .step-art img,
-.stage:has(> .cards.is-text6) .step-art img { max-height: 34vh; }
+.stage:has(> .cards.is-text6) .step-art img { max-height: 27vh; }
 
-/* Six cells under a picture: the grid gives up its floor so all three rows
-   stay on screen beneath the art, rather than holding a height that would
-   push the last row below the fold. Only where art is present. */
-.stage:has(> .step-art) .cards.is-grid6 {
-  min-height: min(52vw, 24vh);
+.stage:has(> .step-art) .cards.is-text4,
+.stage:has(> .step-art) .cards.is-text5 { gap: 8px; }
+
+.stage:has(> .step-art) .cards.is-text4 .card.is-text,
+.stage:has(> .step-art) .cards.is-text5 .card.is-text {
+  min-height: 46px;
+  padding: 9px 16px;
 }
+
+.stage:has(> .step-art):has(> .cards.is-text4) .caption,
+.stage:has(> .step-art):has(> .cards.is-text5) .caption,
+.stage:has(> .step-art):has(> .cards.is-grid6) .caption {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Six cells under a picture are six answers to it, and an answer cropped to
+   a landscape cell is a different answer. So here the cells are square and
+   show the whole piece (`contain`), on a pale ground rather than the dark
+   slab a photograph sits on. The piece's side follows the screen's height —
+   never under 96px — the art takes less of it than it does over a pair, and
+   the question is set at the text formats' size: three rows of two, the art
+   and a two-line question then stand on a 360x780 phone together. The grid
+   keeps to the top of its row and leaves what is over beneath it. */
+.stage:has(> .step-art) .cards.is-grid6 {
+  --piece: clamp(96px, 12.4vh, 150px);
+  grid-template-columns: repeat(2, var(--piece));
+  grid-auto-rows: var(--piece);
+  justify-content: center;
+  align-content: start;
+  gap: 8px 12px;
+  min-height: 0;
+}
+
+.stage:has(> .step-art) .cards.is-grid6 .card {
+  aspect-ratio: 1 / 1;
+  height: auto;
+  background: #FAFAF7;
+}
+
+.stage:has(> .step-art) .cards.is-grid6 .card img { object-fit: contain; }
+
+.stage:has(> .cards.is-grid6) .step-art img { max-height: 23vh; }
+
+.stage:has(> .step-art):has(> .cards.is-grid6) .caption {
+  font-size: 23px;
+  line-height: 1.2;
+  text-wrap: pretty;
+}
+
+/* A step with a picture and a `sub` line: the line is a note on the picture,
+   so it reads under it — one small line, cut rather than wrapped. The engine
+   draws it after the question; `order` moves it, and everything that follows
+   the art in the column moves with it so the sequence stays the document's. */
+.stage:has(> .step-art) > .step-sub {
+  order: 1;
+  flex: 0 0 auto;
+  margin: -2px 0 8px;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--muted, #5B616E);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The line's height comes off the art, so the third row of pieces stays
+   where it was. The engine keeps the element, hidden, on steps without one. */
+.stage:has(> .step-sub:not([hidden])):has(> .cards.is-grid6) .step-art img {
+  max-height: 20vh;
+}
+
+.stage:has(> .step-art) > .cards,
+.stage:has(> .step-art) > .cards ~ *,
+.stage:has(> .step-art) ~ * { order: 1; }
 
 /* --- text answers: `text4`, `text5` and `text6` ----------------------------- */
 

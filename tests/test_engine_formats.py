@@ -299,9 +299,9 @@ def walk(browser, width, height):
           s["arts"] == 1 and s["imgs"] == 1 and s["art"]["src"] == ART2
           and s["art"]["alt"] == "A square figure" and s["art"]["mark"] == 7
           and s["art"]["loaded"], s["art"])
-    check("  over a picture grid the art may take 42% of the height",
+    check("  over a picture grid the art may take 23% of the height",
           s["cls"] == ["is-grid6"] and len(s["cards"]) == 6
-          and s["art"]["maxH"] == "%spx" % ("%g" % (0.42 * height)),
+          and s["art"]["maxH"] == "%spx" % ("%g" % (0.23 * height)),
           [s["cls"], s["art"]["maxH"]])
     if full:
         check("  all six cards on screen under it, no scrolling",
@@ -317,11 +317,11 @@ def walk(browser, width, height):
           s["cls"] == ["is-text5"] and len(s["cards"]) == 5
           and all("is-text" in c["cls"].split() for c in s["cards"]),
           s["cls"])
-    check("  one .step-art, the same node again, over text 34% of the height",
+    check("  one .step-art, the same node again, over text 27% of the height",
           s["arts"] == 1 and s["art"]["src"] == ART1
           and s["art"]["alt"] == "A number sequence"
           and s["art"]["mark"] == 7 and s["art"]["next"] == "cards"
-          and s["art"]["maxH"] == "%spx" % ("%g" % (0.34 * height)), s["art"])
+          and s["art"]["maxH"] == "%spx" % ("%g" % (0.27 * height)), s["art"])
     check("  each row carries its tone as a class",
           [[c for c in card["cls"].split() if c.startswith("tone-")]
            for card in s["cards"]]
@@ -438,8 +438,8 @@ def main():
     check("the grid gives way to art only where art is present",
           ".stage:has(> .step-art) .cards.is-grid6 {" in CSS
           and CSS.count(".step-art") >= 4)
-    check("no funnel on disk uses any of the three yet",
-          not [n for n in os.listdir(os.path.join(REPO, "funnels"))
+    check("the one funnel on disk using any of the three is iq",
+          ["iq.json"] == [n for n in os.listdir(os.path.join(REPO, "funnels"))
                if n.endswith(".json") and re.search(
                    r'"text5"|"art":|"tone":',
                    open(os.path.join(REPO, "funnels", n)).read())])
