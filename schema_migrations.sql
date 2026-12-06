@@ -240,3 +240,34 @@ CREATE TABLE loan_leads (
 -- still recorded and the report still delivered; only that Purchase event
 -- waits for it.
 ALTER TABLE purchases ADD COLUMN livemode TINYINT(1) NULL;
+
+-- The live activity ticker on /iq's result page (activity.py).
+--
+-- One row per finished result and one per paid purchase, on a funnel whose
+-- config carries an `iq_score` block. Every line the ticker shows is a row
+-- here: there is no seed and no padding. What a row holds is deliberately
+-- thin — the funnel, which of the two happened, a country code from
+-- Cloudflare's CF-IPCountry header and, for a result, the score. No IP, no
+-- User-Agent, no email, no session id.
+--
+-- `session_key` is a truncated SHA-256 of the engine's session id, written
+-- on results only and read only by the insert's own ten-minute dedup. It is
+-- never returned by any route.
+--
+-- Safe in either order with the deploy: until this is applied, a result
+-- page's POST answers 204 and writes nothing, the feed answers an empty
+-- list, and the webhook's one call into activity.py swallows the error.
+--
+-- Apply on the server:
+--   mysql -u <user> -p <database> -e "$(sed -n '/^CREATE TABLE IF NOT EXISTS activity/,/^);/p' ~/mazzin/schema_migrations.sql)"
+CREATE TABLE IF NOT EXISTS activity (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  funnel VARCHAR(32) NOT NULL,
+  kind ENUM('result', 'purchase') NOT NULL,
+  country CHAR(2) NULL,
+  score SMALLINT NULL,
+  session_key CHAR(32) NULL,
+  INDEX idx_funnel_time (funnel, created_at),
+  INDEX idx_session_time (session_key, created_at)
+);

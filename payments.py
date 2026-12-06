@@ -2016,6 +2016,13 @@ def stripe_webhook():
         return jsonify({}), 500
 
     log.info("purchase %s recorded for funnel %s", purchase_id, slug)
+    # The ticker's purchase line, on a funnel that shows one. Inside the try
+    # with its import, so nothing about it can reach the webhook's answer.
+    try:
+        import activity
+        activity.record_purchase(slug, address.get("country"))
+    except Exception:
+        pass
 
     # After the row, never before, and never in a way that can change the
     # answer. A conversion Meta missed is a reporting gap; a webhook that

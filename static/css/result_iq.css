@@ -1,0 +1,684 @@
+/* The IQ funnel's result page — static/js/result_iq.js.
+ *
+ * Loaded only by a funnel whose config names it, and every rule hangs off
+ * `body.theme-brain .iq-page` (the class the module puts on its own root) or
+ * an `.iq-` class under it, so nothing here can reach another funnel's page,
+ * or this funnel's quiz, even with every stylesheet in cache. mazzin.css is
+ * untouched.
+ *
+ * The same daylight as the quiz: the off-white ground the reader has spent
+ * five minutes on, the five domain colours they were scored in, and one
+ * accent — the brain theme's blue — for the reader's own card and the two
+ * buttons. Mobile portrait, 390x844 and 360x780: the comparison, the button
+ * and the head of the profile are above the fold, and the pay box is less
+ * than two screens down.
+ */
+
+body.theme-brain:has(.iq-page) { background-color: #F4F1EA; }
+
+body.theme-brain .iq-page {
+  --iq-ground: #F4F1EA;
+  --iq-card: #FFFFFF;
+  --iq-line: rgba(44, 48, 56, 0.12);
+  --iq-ink: #2C3038;
+  --iq-muted: #5C616B;
+  --iq-faint: #83888F;
+  --iq-accent: #378ADD;
+  --iq-accent-deep: #1F5FA8;
+  --iq-good: #2F8F5B;
+
+  /* Full bleed: body carries `padding: 0 18px`. */
+  margin: 0 -18px;
+  padding: 0 16px 36px;
+  background: var(--iq-ground);
+  color: var(--iq-ink);
+  text-align: left;
+}
+
+/* --- 0) the ticker ---------------------------------------------------------- */
+
+body.theme-brain .iq-page .iq-ticker {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: 36px;
+  margin: 0 -16px;
+  overflow: hidden;
+  background: #1F2430;
+  color: #FFFFFF;
+}
+
+body.theme-brain .iq-page .iq-tick {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0 16px;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 36px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transform: translateY(100%);
+  transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+body.theme-brain .iq-page .iq-tick.is-in { transform: translateY(0); }
+body.theme-brain .iq-page .iq-tick.is-out { transform: translateY(-100%); }
+
+/* --- 1) the clock ------------------------------------------------------------- */
+
+body.theme-brain .iq-page .iq-countdown {
+  margin: 10px 0 0;
+  padding: 8px 6px;
+  border-radius: 10px;
+  background: #FFF3D6;
+  color: #6B4A00;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  /* Two balanced lines on the narrowest phone rather than a clock cut off
+     before its minutes. */
+  text-wrap: balance;
+  line-height: 1.3;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- 2) the comparison ---------------------------------------------------------- */
+
+body.theme-brain .iq-page .iq-hero {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  align-items: end;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+
+body.theme-brain .iq-page .iq-cmp {
+  position: relative;
+  padding: 12px 6px 12px;
+  border: 1px solid var(--iq-line);
+  border-radius: 14px;
+  background: var(--iq-card);
+  text-align: center;
+}
+
+body.theme-brain .iq-page .iq-cmp-label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--iq-muted);
+}
+
+body.theme-brain .iq-page .iq-cmp-value {
+  margin: 4px 0 0;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+body.theme-brain .iq-page .iq-cmp.is-you {
+  padding: 10px 6px 14px;
+  border: 0;
+  background: var(--iq-accent);
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(31, 95, 168, 0.28);
+}
+
+body.theme-brain .iq-page .iq-cmp.is-you .iq-cmp-label { color: #FFFFFF; }
+
+body.theme-brain .iq-page .iq-cmp-figure {
+  display: block;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 4px;
+}
+
+body.theme-brain .iq-page .iq-cmp-figure svg {
+  width: 100%;
+  height: 100%;
+  fill: #FFFFFF;
+}
+
+body.theme-brain .iq-page .iq-cmp.is-you .iq-cmp-value { font-size: 32px; }
+
+body.theme-brain .iq-page .iq-you-hidden {
+  filter: blur(5px);
+  animation: iq-shimmer 1.6s ease-in-out infinite;
+  user-select: none;
+}
+
+@keyframes iq-shimmer {
+  0%, 100% { filter: blur(6px); opacity: 0.85; }
+  50% { filter: blur(3px); opacity: 1; }
+}
+
+/* Once, around the reader's card. Fourteen pieces flung outward and faded;
+   nothing at all for a reader who asked for less motion. */
+body.theme-brain .iq-page .iq-confetti {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+body.theme-brain .iq-page .iq-confetti i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--c);
+  opacity: 0;
+  animation: iq-burst 1100ms cubic-bezier(0.15, 0.7, 0.3, 1) 250ms 1 both;
+}
+
+@keyframes iq-burst {
+  0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(0.6); }
+  70% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateY(calc(-1 * var(--d))) scale(1);
+  }
+}
+
+/* --- 3) the way down ---------------------------------------------------------- */
+
+body.theme-brain .iq-page .iq-ready { margin: 16px 0 0; text-align: center; }
+
+body.theme-brain .iq-page .iq-ready-head {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+body.theme-brain .iq-page .iq-cta {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--iq-accent);
+  color: #FFFFFF;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(31, 95, 168, 0.25);
+}
+
+body.theme-brain .iq-page .iq-cta:active { transform: scale(0.98); }
+body.theme-brain .iq-page .iq-cta.is-again { margin: 18px 0 0; }
+
+/* --- 4) the profile --------------------------------------------------------------- */
+
+body.theme-brain .iq-page .iq-h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+body.theme-brain .iq-page .iq-profile { margin: 20px 0 0; }
+
+body.theme-brain .iq-page .iq-bars {
+  margin: 0;
+  padding: 14px;
+  list-style: none;
+  border: 1px solid var(--iq-line);
+  border-radius: 14px;
+  background: var(--iq-card);
+}
+
+body.theme-brain .iq-page .iq-bar + .iq-bar { margin-top: 8px; }
+
+body.theme-brain .iq-page .iq-bar-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 5px;
+  font-size: 14px;
+}
+
+body.theme-brain .iq-page .iq-bar-name { font-weight: 700; }
+
+body.theme-brain .iq-page .iq-bar-count {
+  margin-left: auto;
+  color: var(--iq-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+body.theme-brain .iq-page .iq-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+body.theme-brain .iq-page .iq-tag.is-strength {
+  background: #E3F4EA;
+  color: var(--iq-good);
+}
+
+body.theme-brain .iq-page .iq-tag.is-grow {
+  background: #FDEEDD;
+  color: #A15A12;
+}
+
+body.theme-brain .iq-page .iq-bar-track {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: #ECEAE4;
+  overflow: hidden;
+}
+
+body.theme-brain .iq-page .iq-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+body.theme-brain .iq-page .iq-type {
+  margin: 10px 0 0;
+  padding: 14px;
+  border-radius: 14px;
+  background: #1F2430;
+  color: #FFFFFF;
+}
+
+body.theme-brain .iq-page .iq-type-kicker {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+body.theme-brain .iq-page .iq-type-name {
+  margin: 2px 0 4px;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+body.theme-brain .iq-page .iq-type-blurb {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.42;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* --- 5) the score card ---------------------------------------------------------- */
+
+body.theme-brain .iq-page .iq-score {
+  position: relative;
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--iq-line);
+  border-radius: 14px;
+  background: var(--iq-card);
+}
+
+body.theme-brain .iq-page .iq-score-title {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--iq-muted);
+}
+
+body.theme-brain .iq-page .iq-plot { position: relative; }
+
+body.theme-brain .iq-page .iq-curve {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+body.theme-brain .iq-page .iq-curve-area { fill: rgba(55, 138, 221, 0.12); }
+
+body.theme-brain .iq-page .iq-curve-line {
+  fill: none;
+  stroke: var(--iq-accent);
+  stroke-width: 2;
+}
+
+body.theme-brain .iq-page .iq-curve-base {
+  stroke: var(--iq-line);
+  stroke-width: 1;
+}
+
+body.theme-brain .iq-page .iq-curve-you {
+  stroke: var(--iq-ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+
+body.theme-brain .iq-page .iq-curve-dot {
+  fill: var(--iq-ink);
+  stroke: #FFFFFF;
+  stroke-width: 2;
+}
+
+body.theme-brain .iq-page .iq-plot-you {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--iq-ink);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+body.theme-brain .iq-page .iq-score-nums {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 8px 0 0;
+}
+
+body.theme-brain .iq-page .iq-score-n {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+body.theme-brain .iq-page .iq-score-better {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--iq-muted);
+}
+
+body.theme-brain .iq-page .is-blurred {
+  filter: blur(9px);
+  user-select: none;
+  pointer-events: none;
+}
+
+body.theme-brain .iq-page .iq-lock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #EEF4FC;
+  color: var(--iq-accent-deep);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+body.theme-brain .iq-page .iq-lock-mark,
+body.theme-brain .iq-page .iq-chapter-mark,
+body.theme-brain .iq-page .iq-check-mark {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+}
+
+body.theme-brain .iq-page .iq-lock-mark svg,
+body.theme-brain .iq-page .iq-chapter-mark svg,
+body.theme-brain .iq-page .iq-check-mark svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+/* --- 6) what the report is ------------------------------------------------------ */
+
+body.theme-brain .iq-page .iq-results { margin: 20px 0 0; }
+
+body.theme-brain .iq-page .iq-checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.theme-brain .iq-page .iq-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+body.theme-brain .iq-page .iq-check-mark {
+  width: 20px;
+  height: 20px;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--iq-good);
+  color: #FFFFFF;
+}
+
+body.theme-brain .iq-page .iq-promo {
+  display: inline-block;
+  margin: 4px 0 12px;
+  padding: 6px 12px;
+  border: 1px dashed var(--iq-good);
+  border-radius: 10px;
+  background: #E9F6EE;
+  color: var(--iq-good);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+body.theme-brain .iq-page .iq-summary {
+  padding: 12px 14px;
+  border: 1px solid var(--iq-line);
+  border-radius: 14px;
+  background: var(--iq-card);
+}
+
+body.theme-brain .iq-page .iq-summary-title {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--iq-muted);
+}
+
+body.theme-brain .iq-page .iq-summary-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.theme-brain .iq-page .iq-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  border-top: 1px solid var(--iq-line);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+body.theme-brain .iq-page .iq-summary-row:first-child { border-top: 0; }
+
+body.theme-brain .iq-page .iq-summary-price {
+  flex: 0 0 auto;
+  color: var(--iq-muted);
+  white-space: nowrap;
+}
+
+body.theme-brain .iq-page .iq-summary-price b { color: var(--iq-ink); }
+
+body.theme-brain .iq-page .iq-was {
+  color: var(--iq-faint);
+  font-weight: 500;
+}
+
+/* --- 7) the pay box --------------------------------------------------------------- */
+
+body.theme-brain .iq-page .iq-pay {
+  margin: 14px 0 0;
+  padding: 16px 14px;
+  border: 2px solid var(--iq-accent);
+  border-radius: 16px;
+  background: var(--iq-card);
+  scroll-margin-top: 46px;
+}
+
+body.theme-brain .iq-page .iq-total {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+body.theme-brain .iq-page .iq-total-now {
+  margin-left: auto;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+body.theme-brain .iq-page .iq-total .iq-was { margin-left: auto; }
+body.theme-brain .iq-page .iq-total .iq-was + .iq-total-now { margin-left: 0; }
+
+body.theme-brain .iq-page .iq-pay .pay-button,
+body.theme-brain .iq-page .iq-pay #pay-button { width: 100%; margin-top: 0; }
+
+body.theme-brain .iq-page .iq-pay .withdrawal { margin: 12px 0 0; }
+
+body.theme-brain .iq-page .iq-trust {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--iq-muted);
+  text-align: center;
+}
+
+body.theme-brain .iq-page .iq-pay .legal-links { margin-top: 8px; }
+
+/* --- 8) what is locked, and the questions --------------------------------------- */
+
+body.theme-brain .iq-page .iq-locked,
+body.theme-brain .iq-page .iq-faq { margin: 26px 0 0; }
+
+body.theme-brain .iq-page .iq-chapters {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.theme-brain .iq-page .iq-chapter {
+  display: flex;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--iq-line);
+}
+
+body.theme-brain .iq-page .iq-chapter-mark {
+  margin-top: 3px;
+  color: var(--iq-faint);
+}
+
+body.theme-brain .iq-page .iq-chapter-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+body.theme-brain .iq-page .iq-chapter-line {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--iq-muted);
+}
+
+body.theme-brain .iq-page .iq-faq-item {
+  border-top: 1px solid var(--iq-line);
+}
+
+body.theme-brain .iq-page .iq-faq-q {
+  padding: 12px 0;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body.theme-brain .iq-page .iq-faq-a {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--iq-muted);
+}
+
+body.theme-brain .iq-page .iq-foot {
+  margin: 22px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--iq-faint);
+  text-align: center;
+}
+
+/* --- after the money ------------------------------------------------------------ */
+
+body.theme-brain .iq-page.is-delivered { padding-top: 14px; }
+
+body.theme-brain .iq-page .iq-kicker {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--iq-faint);
+  text-align: center;
+}
+
+body.theme-brain .iq-page .iq-you-number { filter: none; }
+
+body.theme-brain .iq-page .iq-chapters.is-open { margin: 26px 0 0; }
+
+body.theme-brain .iq-page .iq-chapter.is-open { display: block; padding: 16px 0; }
+
+body.theme-brain .iq-page .iq-chapter.is-open .iq-chapter-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+body.theme-brain .iq-page .iq-body {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+body.theme-brain .iq-page .iq-items { margin: 0; padding-left: 20px; }
+body.theme-brain .iq-page .iq-item { margin: 0 0 10px; }
+body.theme-brain .iq-page .iq-item-title { margin: 0 0 2px; font-weight: 700; }
+
+body.theme-brain .iq-page .iq-item-fix,
+body.theme-brain .iq-page .iq-note {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--iq-muted);
+}
+
+body.theme-brain .iq-page .iq-pair-head { margin: 0 0 4px; font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  body.theme-brain .iq-page .iq-confetti { display: none; }
+  body.theme-brain .iq-page .iq-you-hidden { animation: none; }
+  body.theme-brain .iq-page .iq-tick { transition: none; }
+}

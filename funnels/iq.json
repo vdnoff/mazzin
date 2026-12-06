@@ -2476,10 +2476,16 @@
         "Instant delivery",
         "PDF to your email"
       ],
+      "consent": "Instant delivery — I waive my 14-day withdrawal right.",
       "mid_line": "Your score and your full report, for less than a coffee.",
       "mid_line_accent": "a coffee",
       "mid_button": "See what's inside ↓",
-      "sticky_label": "Reveal My IQ Score — {price}"
+      "sticky_label": "Reveal My IQ Score — {price}",
+      "checklist": [
+        "Your exact IQ score and percentile",
+        "Your full cognitive report — 7 chapters",
+        "A PDF copy in your inbox, yours to keep"
+      ]
     },
     "title": "Your {style} Report",
     "proof_line": "Scored from your 32 answers",
@@ -2602,7 +2608,25 @@
   },
   "result": {
     "mistakes_teaser": "You have seen your profile. The score, the comparison and the plan are what the report adds — and one of them explains your lowest bar on its own.",
-    "value_banner": "Seven chapters, your score and a seven-day plan — built from your own answers, yours to keep. For entertainment and educational purposes only. Not a clinical or professional assessment."
+    "value_banner": "Seven chapters, your score and a seven-day plan — built from your own answers, yours to keep. For entertainment and educational purposes only. Not a clinical or professional assessment.",
+    "faq": [
+      {
+        "q": "What's included?",
+        "a": "Your exact IQ score and percentile, where you stand against your age and education group, five strengths and two habits, all 32 answers reviewed, a shareable score card and a 7-day plan — on this page and as a PDF."
+      },
+      {
+        "q": "Is it a one-time payment?",
+        "a": "Yes. You pay once, there is no subscription, and the report is yours to keep."
+      },
+      {
+        "q": "How is the score calculated?",
+        "a": "From your 32 scored answers: {base} plus {per_hit} points for each one you got right, up to {max}, on the usual scale where {mean} is the middle and {sd} points is one step."
+      },
+      {
+        "q": "Is this a medical or professional test?",
+        "a": "No. For entertainment and educational purposes only."
+      }
+    ]
   },
   "result_copy": {
     "kicker": "Your IQ score",
@@ -2666,6 +2690,38 @@
         "number_mind": "Numbers line up for you. Shapes are your easiest gain.",
         "word_mind": "You read what was written. Now give shapes the same care."
       }
+    },
+    "page": {
+      "ticker_result": "{flag} Someone in {country} just scored IQ {score} · {ago} ago",
+      "ticker_result_flag": "{flag} Someone just scored IQ {score} · {ago} ago",
+      "ticker_result_bare": "Someone just scored IQ {score} · {ago} ago",
+      "ticker_purchase": "{flag} Someone in {country} just unlocked their full report",
+      "ticker_purchase_flag": "{flag} Someone just unlocked their full report",
+      "ticker_purchase_bare": "Someone just unlocked their full report",
+      "ticker_today": "{n} people took the test today",
+      "ticker_today_one": "1 person took the test today",
+      "countdown": "Launch offer: {price} instead of {regular} · ends in {left}",
+      "hero_average": "Average",
+      "hero_you": "YOU",
+      "hero_top": "Top 2%",
+      "hero_hidden": "???",
+      "congrats": "Congratulations! Your score is ready.",
+      "cta": "Reveal my IQ score",
+      "strength_tag": "Your strength",
+      "grow_tag": "Room to grow",
+      "type_kicker": "Your thinking type",
+      "score_title": "Your IQ score",
+      "score_better": "Better than {pct}% of people",
+      "score_you": "You",
+      "results_title": "Get your results now",
+      "promo": "Launch offer applied · you save {pct}%",
+      "summary_title": "YOUR SUMMARY",
+      "summary_included": "Included",
+      "total_due": "Total due:",
+      "locked_title": "What your report unlocks",
+      "faq_title": "Questions",
+      "cta_again": "Reveal my IQ score — {price}",
+      "delivered_kicker": "Your IQ score"
     }
   },
   "share_cards": [

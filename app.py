@@ -13,6 +13,7 @@ from flask import Flask, jsonify, request, send_from_directory
 import config
 import database
 import visualizer
+from activity import bp as activity_bp
 from admin import bp as admin_bp
 from leads import bp as leads_bp
 from loans import bp as loans_bp
@@ -51,6 +52,7 @@ app.register_blueprint(loans_bp)
 app.register_blueprint(payments_bp)
 app.register_blueprint(visualizer_bp)
 app.register_blueprint(admin_bp)
+app.register_blueprint(activity_bp)
 # GET /go — the ad link, resolved to a funnel. A static rule, so it wins over
 # /<slug> whatever the registration order; the mapping and the queue write
 # live in router.py, where a module may hold SQL.

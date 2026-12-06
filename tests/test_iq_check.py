@@ -101,9 +101,10 @@ check("the static copy is the same bytes",
 check("brain's theme, test keys, timing tracked",
       cfg["theme"] == "brain" and cfg["stripe_mode"] == "test"
       and cfg["track_timing"] is True)
-check("the result module is named; it arrives in the next phase",
+check("the result module is named, and both its files are on disk",
       cfg["result_module"] == "/static/js/result_iq.js"
-      and cfg["result_css"] == "/static/css/result_iq.css")
+      and cfg["result_css"] == "/static/css/result_iq.css"
+      and on_disk(cfg["result_module"]) and on_disk(cfg["result_css"]))
 check("title and link preview",
       cfg["meta"] == {"title": "IQ Test — Mazzin",
                       "og_image": "/static/galleries/iq/og.webp"})
@@ -489,6 +490,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path == "/api/pixel-config":
             return self._json({"pixel_id": None})
+        if path == "/api/activity/recent":
+            return self._json({"items": [], "today": 0})
         if path in ("/iq", "/kitchen", "/brain"):
             self.path = "/static/funnel.html"
         elif not os.path.isfile(os.path.join(REPO, path.lstrip("/"))):
@@ -705,19 +708,19 @@ def walk(browser, width, height):
     result = page.evaluate(
         "() => ({ name: (document.querySelector('#result-name') || {})"
         ".textContent || '', text: document.querySelector('#screen-result')"
-        ".innerText, pay: !!document.querySelector('#pay-button'),"
+        ".innerText, pay: !!document.querySelector('#iq-pay #pay-button'),"
+        " module: !!document.querySelector('.result-module.iq-page'),"
         " sw: document.documentElement.scrollWidth, vw: innerWidth })")
-    check("the result page is drawn without its module: a type, an offer",
+    check("the result page is drawn by its module: a type, an offer",
           result["pay"] and len(result["text"]) > 200
+          and result["module"]
           and result["sw"] <= result["vw"]
           and any(s["name"] in result["text"] for s in STYLES),
           result["text"][:160])
     check("  a run of all hits lands on the type with the most of them",
           "The Pattern Seer" in result["text"], result["text"][:200])
-    check("  the only files asked for and not found are the module's two",
-          sorted(set(missing)) == ["/static/css/result_iq.css",
-                                   "/static/js/result_iq.js"],
-          sorted(set(missing)))
+    check("  no file the page asked for was missing",
+          not missing, sorted(set(missing)))
     names = [e.get("event") for e in events]
     swipes = [e for e in events if e.get("event") == "swipe"]
     check("funnel_start, one swipe a step, eight interstitials, result_view",
