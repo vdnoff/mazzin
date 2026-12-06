@@ -454,15 +454,19 @@ with Rig() as rig:
 print("\n--- the migration ---")
 MIGRATIONS = open(os.path.join(REPO, "schema_migrations.sql")).read()
 MAIN_TAIL = "  INDEX idx_loan_lead_created (created_at)\n);\n"
+# The file is append-only, so a later migration may follow this one: what is
+# held is that it is one line, once, after everything that was there before it.
+LIVEMODE = "ALTER TABLE purchases ADD COLUMN livemode TINYINT(1) NULL;"
+LIVEMODE_LINES = [l for l in MIGRATIONS.splitlines() if "livemode" in l
+                  and not l.lstrip().startswith("--")]
 check("one statement, appended after everything that was there",
-      MIGRATIONS.rstrip().endswith(
-          "ALTER TABLE purchases ADD COLUMN livemode TINYINT(1) NULL;")
+      LIVEMODE_LINES == [LIVEMODE]
       and MIGRATIONS.count("livemode TINYINT") == 1
       and MIGRATIONS.index(MAIN_TAIL) < MIGRATIONS.index("ADD COLUMN livemode"))
 check("  nullable, with no default and no backfill",
       "UPDATE purchases" not in MIGRATIONS.split("ADD COLUMN livemode")[0]
       .rsplit(MAIN_TAIL, 1)[1]
-      and "DEFAULT" not in MIGRATIONS.rstrip().splitlines()[-1])
+      and "DEFAULT" not in LIVEMODE_LINES[0])
 check("schema.sql is untouched by it",
       "livemode" not in open(os.path.join(REPO, "schema.sql")).read())
 
