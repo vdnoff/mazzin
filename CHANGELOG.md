@@ -744,3 +744,6 @@ bottom.
 
 ## 2026-12-05 — claude/iq-gallery
 - iq: deterministic Raven-style gallery + manifest
+
+## 2026-12-06 — claude/iq-config
+- iq: funnel config + art-aware grid6/text5 styling
