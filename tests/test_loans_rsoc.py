@@ -11,7 +11,8 @@ of every link.
 Four arrivals, 390x844:
 
   1. fbclid, ad_id and asid on the URL. Four anchors on the summary view,
-     each the link from loans.js plus exactly those three, in that order; the
+     each the Campaign Link from loans.js (`/dsr?cl=<token>`), then "&" and
+     exactly those three, in that order — one "?", the `cl` token untouched; the
      first two follow the purpose and the credit answer. A tap posts one
      `offer_tap` whose slot is the article's key. Browser back from the
      summary is step 3.
@@ -21,6 +22,9 @@ Four arrivals, 390x844:
      where the block was.
   4. ad_id left as the ad platform's unresolved macro. That key is dropped
      and the other two still travel.
+  4b. loans.js served with four links broken — another host, an extra
+     parameter, a "#", a second "?": none of those four is drawn, while the
+     untouched links beside them still are.
 
 Throughout, nothing posted to /api/loans/* carries an identifier, and nothing
 leaves the machine: every request off 127.0.0.1 is aborted, the partner's
@@ -56,6 +60,9 @@ FBCLID = "AbC_123-x"
 AD_ID = "120211111111"
 ASID = "120222222222"
 FULL = "?fbclid=%s&ad_id=%s&asid=%s" % (FBCLID, AD_ID, ASID)
+# What follows a Campaign Link in an href: its own `?cl=` is already there.
+TAIL = "&fbclid=%s&ad_id=%s&asid=%s" % (FBCLID, AD_ID, ASID)
+LINK_RE = re.compile(r"https://www\.zeraviso\.com/dsr\?cl=([A-Za-z0-9_-]+)")
 HELD = {"fbclid": FBCLID, "ad_id": AD_ID, "asid": ASID}
 
 fails = []
@@ -228,6 +235,8 @@ def main():
 
     check("the twelve articles are read out of loans.js",
           len(ARTICLES) == 12, len(ARTICLES))
+    check("  each a zeraviso.com Campaign Link and nothing more",
+          all(LINK_RE.fullmatch(a["link"]) for a in ARTICLES.values()))
 
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=CHROME)
@@ -306,8 +315,16 @@ def main():
         for link in got["links"]:
             key = link["key"]
             check("  %s: href is the link and the three, in order" % key,
-                  link["href"] == ARTICLES[key]["link"] + FULL,
+                  link["href"] == ARTICLES[key]["link"] + TAIL,
                   link["href"][-70:])
+            check("  %s: one \"?\", and the cl token is the config's" % key,
+                  link["href"].count("?") == 1 and "#" not in link["href"]
+                  and link["href"].split("?", 1)[1].split("&")[0]
+                  == "cl=" + LINK_RE.fullmatch(ARTICLES[key]["link"]).group(1)
+                  and [kv.split("=")[0] for kv in
+                       link["href"].split("?", 1)[1].split("&")]
+                  == ["cl", "fbclid", "ad_id", "asid"],
+                  link["href"][:60])
             check("  %s: its label, a new tab, noopener" % key,
                   link["text"] == ARTICLES[key]["label"]
                   and link["target"] == "_blank" and link["rel"] == "noopener",
@@ -383,7 +400,7 @@ def main():
         got = page.evaluate(SUMMARY)
         check("other answers, other first two rows, the same identifiers",
               [l["href"] for l in got["links"]]
-              == [ARTICLES[k]["link"] + FULL for k in
+              == [ARTICLES[k]["link"] + TAIL for k in
                   ("purpose_debt", "credit_excellent", "general_small",
                    "general_apr")], [l["key"] for l in got["links"]])
         # A tab that was left on the view that used to come after the
@@ -449,10 +466,49 @@ def main():
         got = page.evaluate(SUMMARY)
         check("four anchors, each carrying fbclid and asid only",
               [l["href"] for l in got["links"]]
-              == [ARTICLES[k]["link"] + "?fbclid=%s&asid=%s" % (FBCLID, ASID)
+              == [ARTICLES[k]["link"] + "&fbclid=%s&asid=%s" % (FBCLID, ASID)
                   for k in ("purpose_car", "credit_fair", "general_small",
                             "general_apr")],
               [l["href"][-50:] for l in got["links"]])
+        check("no script errors", not errors, errors)
+        ctx.close()
+
+        print("\n--- 4b. a link that is not a Campaign Link is not drawn ---")
+        token = LINK_RE.fullmatch(ARTICLES["purpose_medical"]["link"]).group(1)
+        broken = {
+            "purpose_medical": "https://www.zeraviso.net/dsr?cl=" + token,
+            "credit_building": ARTICLES["credit_building"]["link"] + "&x=1",
+            "general_small": ARTICLES["general_small"]["link"] + "#top",
+            "general_apr": ARTICLES["general_apr"]["link"] + "?x=1",
+        }
+        bent = JS
+        for k, bad in broken.items():
+            assert bent.count('"%s"' % ARTICLES[k]["link"]) == 1, k
+            bent = bent.replace('"%s"' % ARTICLES[k]["link"], '"%s"' % bad)
+        ctx, page, errors = arrive(browser, "")
+        ctx.route("**/static/js/loans.js*", lambda r: r.fulfill(
+            status=200, content_type="text/javascript", body=bent))
+        page.goto(BASE + "/loans" + FULL)
+        page.wait_for_timeout(400)
+        to_income(page, "medical")
+        to_credit(page)
+        to_options(page, "building")
+        got = page.evaluate(SUMMARY)
+        check("other host, extra parameter, '#', second '?': no anchor",
+              got["offSite"] == 0 and not got["links"] and got["none"],
+              [l["key"] for l in got["links"]])
+        page.evaluate("() => { const s = JSON.parse(sessionStorage.getItem("
+                      "'mazzin_loans')); s.answers.purpose = 'car'; "
+                      "s.answers.credit = 'fair'; sessionStorage.setItem("
+                      "'mazzin_loans', JSON.stringify(s)); }")
+        page.goto(BASE + "/loans")
+        page.wait_for_timeout(400)
+        got = page.evaluate(SUMMARY)
+        check("  while the untouched links beside them are drawn",
+              [l["href"] for l in got["links"]]
+              == [ARTICLES[k]["link"] + TAIL
+                  for k in ("purpose_car", "credit_fair")],
+              [l["key"] for l in got["links"]])
         check("no script errors", not errors, errors)
         ctx.close()
 
@@ -460,8 +516,8 @@ def main():
         paths = {p[0] for p in posts}
         check("the page posted leads and events, and nothing else",
               paths == {"/api/loans/lead", "/api/loans/event"}, paths)
-        check("three leads, one per walk",
-              len([p for p in posts if p[0] == "/api/loans/lead"]) == 3)
+        check("four leads, one per walk",
+              len([p for p in posts if p[0] == "/api/loans/lead"]) == 4)
         check("no request carried fbclid, ad_id, asid or a link",
               not leaks(), leaks()[:2])
         check("  while the attribution it is meant to carry did travel",
