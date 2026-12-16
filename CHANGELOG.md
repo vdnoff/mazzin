@@ -750,3 +750,6 @@ bottom.
 
 ## 2026-12-06 — claude/iq-result
 - iq: result/paywall module + live activity ticker
+
+## 2026-12-16 — claude/loans-zeraviso-links
+- Loans — partner links moved to zeraviso.com
