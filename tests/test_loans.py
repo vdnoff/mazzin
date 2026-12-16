@@ -14,8 +14,9 @@ request. Neither route reads, and neither looks at an IP or a User-Agent.
 `/loans` is the static page with the funnel cache header and `/kitchen` still
 answers. The page collects no free text, says its guides open a partner site
 that shows ads, loads nothing from a third party, and links out only to the
-twelve partner articles in `ARTICLES` — each a bare https link that gets the
-held click identifiers and nothing else, and none at all without an fbclid.
+twelve partner articles in `ARTICLES` — each a zeraviso.com Campaign Link
+(`/dsr?cl=<token>`, nothing else) that gets "&" and the held click
+identifiers and nothing else, and none at all without an fbclid.
 The identifiers are never part of anything posted to /api/loans/*.
 
 No database, no network, no key: every call is monkeypatched.
@@ -671,10 +672,12 @@ check("  every purpose and every credit band has one",
 check("  every key is a slot the server accepts",
       all(loans.SLOT_RE.fullmatch(a[0]) for a in ARTICLES)
       and "options_cta" not in JS)
+LINK_PATTERN = r"https://www\.zeraviso\.com/dsr\?cl=[A-Za-z0-9_-]+"
 bad = [a[0] for a in ARTICLES
-       if not a[2].startswith("https://") or "?" in a[2] or "#" in a[2]
-       or not re.fullmatch(r"https://[a-z]+\.com/[A-Za-z0-9_-]{200,320}", a[2])]
-check("  every link is https, with no query and no fragment", not bad, bad)
+       if not re.fullmatch(LINK_PATTERN, a[2])
+       or a[2].count("?") != 1 or "#" in a[2] or "&" in a[2]]
+check("  every link is a zeraviso.com Campaign Link: /dsr?cl=<token> only",
+      not bad, bad)
 check("  twelve different links, each with a label",
       len(set(LINKS)) == 12 and all(a[1].strip() == a[1] and a[1]
                                     for a in ARTICLES))
@@ -683,7 +686,7 @@ check("  twelve different links, each with a label",
 check("  byte for byte the links that were given",
       hashlib.sha256("\n".join("%s %s" % (a[0], a[2]) for a in ARTICLES)
                      .encode()).hexdigest()
-      == "b4b19fb81b68fd7242cbe5889818f4f2ec834de5273af494504e46ee035429d6")
+      == "c64479caabaee5ffb77d14dfb0fb8cbb4b41f296285040862747d880e2f275e2")
 check("  the labels say what the reader will do there",
       dict((a[0], a[1]) for a in ARTICLES) == {
           "purpose_emergency":
@@ -730,15 +733,18 @@ check("  the rules are the ones /ai-navigator holds them to",
       all(rule in JS and rule in read("static/js/engine.js") for rule in
           ("fbclid: /^[A-Za-z0-9_-]{1,512}$/", "ad_id: /^[0-9]{1,32}$/",
            "asid: /^[0-9]{1,32}$/")))
-check("a link is refused unless it is bare https",
-      'link.indexOf("https://") !== 0' in JS
-      and 'link.indexOf("?") >= 0 || link.indexOf("#") >= 0' in JS)
+check("a link is refused unless it is a zeraviso.com Campaign Link",
+      "var LINK_RE = /^https:\\/\\/www\\.zeraviso\\.com\\/dsr\\?cl="
+      "[A-Za-z0-9_-]+$/;" in JS
+      and 'if (typeof link !== "string" || !LINK_RE.test(link)) return "";'
+      in JS)
 check("  and there is none at all without an fbclid",
       "if (!article || !held.fbclid) return \"\";" in JS
       and "if (!hasClick()) return 0;" in JS
       and "var on = hasClick() && renderGuides() > 0;" in JS)
-check("  the href is the link, a question mark and the held keys only",
-      'return link + "?" + query.toString();' in JS
+check("  the href is the link, an ampersand and the held keys only",
+      'return link + "&" + query.toString();' in JS
+      and 'link + "?"' not in JS
       and JS.count(".href =") == 1 and "row.href = href;" in JS)
 check("a row is a real anchor: new tab, noopener, no noreferrer",
       'row.target = "_blank";' in JS and 'row.rel = "noopener";' in JS

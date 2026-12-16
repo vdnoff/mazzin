@@ -11,56 +11,58 @@
 
   // The partner's articles (Campaign Links). The summary view shows four: the
   // one for the loan purpose, the one for the credit range, and the two
-  // general ones. A link is stored bare, with no query string; the click
-  // identifiers held below are the only thing ever added to it.
+  // general ones. A link is the partner's Campaign Link exactly as handed
+  // over — one host, one path, and its own `cl` token as the only parameter
+  // (LINK_RE below); the click identifiers held below are the only thing ever
+  // added to it, after an "&".
   var ARTICLES = {
     "purpose_emergency": {
       label: "See Ways to Cover an Unexpected Expense",
-      link: "https://openresourcelist.com/AsTm9Loi4hUFQfGXTBPbhLzQ690-EuCOvXUZSznAKRbjb9AhKrJCCfgwdDxTCoBFq_yxr4Tfx9_CbwPnw1ZqO9CE8_N74n4fjbvkNYU7Gy_CAqk9Wz8AzyToPiqpzVHO5Op2WYC6Y3mYigtpjomIN7QEUDYVEcS4gXsSZJIL1IVatpuHC4t8W622YRyNRg0K6PV1nf3jR0L2yAGVx2Zh57CtwZbcNEyzeQDYqskuw5KCX85XMVX0KtJ093NlaNJALlJuAM0jYn9-QTfA"
+      link: "https://www.zeraviso.com/dsr?cl=AnzVR_Kcn19rDNAkAy6XSpkMfpHKFj861l31Tvlmv61AaT0k6l0D2E6M2ho8KawAUlt-hTPWkxXzQIpcZSTweMvHPjM02T3ySr5uQbZc8RkUCrztPXY49QibpDaG1Yff9q_rWmUKm84D9Eq7gdryXcjbfATzta0OF5MimVsO5SJC3QZM8JxUcLKm3lTENOu4BEnYVsyOky5NMpd_0uQo5Vt4debMkrcIDzXCnN_xVoJk93UC0QvfeBK2nHolZlrsGMAw4jja0RRaD3DGjlB8coSDv_v2oMx2"
     },
     "purpose_debt": {
       label: "See How Debt Consolidation Loans Work",
-      link: "https://basicsitecatalog.com/AoN_2NvrLJdndkLBEjLS5oxsCyhaysmabsNida28jQzfns5W343mjhYDK3uZFC9TilHiv1YGI5MpPTyed66bwj0CgotWHKXa6SmL33vXD6UY-ypLwbR7v4uMyNuPpnqbDy_6bAFX9aqnEUpotSWQXGOcQEIA7F_UWXbNXG5kHlpYRCn5OnAMWJMACDbiL0CkblUb-hEwcoKLl2ef5AWrELiT7ulLJQ0FXfwhwbWzGAGovtPcTYM"
+      link: "https://www.zeraviso.com/dsr?cl=Au-jEotVISXc4046T82l96jXHaPYSJ5JuGZTF3qosR61mv24TdYj-OLpIXj2Bjm13fvhY5UAkeVZ4UcODCoQ1FwkNESW9wU3wLnhq664Tvr-Zq2PdvHvxSEzlDKtHEbYZ_KEDKkq7ZH3cETgs3LXbalhUZPhcWTtuvLl4365T8y8DH9Q2O2IJ5kMT4irTEDteh6X08c_ZT-pffpFAWQuCCjadeLNgFBQZVMJlRR9zaV-3LHc5IzjB-o0mgnmD9PwxK4hYg"
     },
     "purpose_car": {
       label: "See Ways to Pay for a Car Repair",
-      link: "https://basicwebregister.com/AqMxslxaBo5A2-FtLJd6eoUD3kYuKG24uSm6vkInpP74sYNzFUcJdd6_rDfnedCfU_IfzqNOyEBSqMf4wWLvj6hu7UyHjef9TbVm4WCAErYWquSlTqGIHggygBG-uZM-EEs38fvE3zF6y3ZN-NgrdWObTBt4vju-e5vxg_x3kjgocN-w_cMOMIwriiXeY-TvtwVqeMEpLT9O0FK3hRE6_KFucWADm4yUrdd2ewMqHVmTVkTpfQ"
+      link: "https://www.zeraviso.com/dsr?cl=AlYEFqcUqmvGCLz6iwaXPLTCPG_Em6ZtmmpGVWjH3C-RUdIv-jz8NYGr1bxuWxaF3PW91T28sEYRLoaXwt8yRDFe2odPTazfEZh3wQBYY9IFkSdxnn3QFdQOvH1mU42zPHpztPWG4GDgUYShNK0S4bYv0Of4T9sghjXIPbkMg3S9vSDP1Rxpd5Z3IP1yHdzkFEpREsc_UnOP_BQG5qcpU-XcGpmLq4QCVoVTWKwD7LwVb8wSL_JvKVA-JJibWXeNiSZg"
     },
     "purpose_home": {
       label: "Compare Home Improvement Loan Options",
-      link: "https://topicregister.com/AlazqAPb1H0_NbTR8i_sxdjMyFOCIPQ8HoJLdfIy2UilNX_cRBT7ZmxKl258GtWBuBuS1uziKD-GsS8j1paULNNWFUlvSaAgjZbUFXB0MqCHqveAuJuChbRMJvLwKvK54J2X_26n0_Aa2Mf9O0QDGkr1w4c-bpHyS5VIDqbKbiPSBi41UdPDqKhJHfaP5zEWS0ZenvmbL7J92M-1BKbbvUgcwo2bSCrBVd2R0g0Slk01gw"
+      link: "https://www.zeraviso.com/dsr?cl=AmGzq-rYxmWD9LcUU2EXRwuJbrboqo_iznmtY8OY_OTzJQbIuaq7ccV3y2AO_4q4QFp-IFG5__bwipIHP6Jvfwa96mjFd5GxsAse0zkdrQsnmhsZHt1WahIo_c1myA1S_CqWLQL_AqNER7eGMpYlyCYJCNS-lvfedEUA2cNPAAGPdQicMZuBui_5g_8LmijK2etXXveUZloVkJ_nnyzk4e9lqk39osHDoJ_l7BnpaieIdKiLsnKQ1i3t2T_juLT86hSqWz4"
     },
     "purpose_medical": {
       label: "See Options for Paying Medical Bills",
-      link: "https://browserreference.com/Ag61mGNyCYbKRJWtQdw474-q6xYlVMF4__D6DpxK2eZa6IK4wr-oY9wCZnrLTca8EntIQR3isbiVjz6VDIpEs5dFAyWtYNuxA4TZPnF_i_rBWMSYR_efAmbd4rSMLFDzwUkiKb3BcirGdhcCgnc-7y3NlMetnf3yRDUafTlJ7bqdTgsZvNiRNzM0TVVhEEJdgtLnFe_woSdYG8pyQ0crA7Spixsniy3ELLP-IrqAH9sD4IPsQ-Wr5UI"
+      link: "https://www.zeraviso.com/dsr?cl=Aj0CBxWLN9OtVi97h6xf6cfGe63S7pZ1U5FASHkObIxBogHrRGNoBo2-tU0MwotP5xhpXCZnKFPcUp_ocZ7StN1uqwcR_XnEiLBM5o1uJOCqYGoD6or1sjJWWkwJHt7PpMMd_URLb9zGn784f9djTwgWltp7dD4ONX34B2Q7LbAApl2GM37Sth6k_5Z9gut4FZeZz9OSABZGygxj3PF5uE7PCSTL8RS5CL5-zf2aPXJWAsiEmIV_Ig"
     },
     "purpose_other": {
       label: "See How Personal Loans Work",
-      link: "https://browserreference.com/AtoHmw03FDNwu_xiOzJDItfQNOFSqChO5V3gCUzYHwCiJeu1t7ZD1hdUlw7R-nTYkdCjyxFRuz1Fi_OTII3OOHEwyERnUnhdFxJbFmNgCJYRWUdBjBTx7nk6SOfalFm7aagqX8aByil4GhsgdFmZLj803eoQTzcFUbPXsY-OEYOLl7KZT5VLkPKjSrpu-EJ66dqxE2WBif0ylXXYpkOIJiVsnFcTjSfYFMShlELcRyZYbWC_SPhMUw"
+      link: "https://www.zeraviso.com/dsr?cl=AhnV2yra66BF08uGlkAQzrwxWWdaEG_LZWrh8CbPtTVYO-sBjM39NcTC7Xh7Cb0QzxLgBTivD6v4s0mh9gsImgDFcqNJwjVTttLYYz6pvbUz5GWqT2nsQtiu1ghAgiml314iSxmRlQ3bUOfVVlzRX6gFrarS6Ki7f6INKcg04Z8WOJzDPAJS9xIOiq7QQvq_iAONSeUs7n3GrdUwu48KV6yrcxbHKNMw-Y29LlXCO347MVTeHOrbfAAu3V74DQAxoSAQ"
     },
     "credit_excellent": {
       label: "Find the Lowest Rates for Strong Credit",
-      link: "https://generalentrypage.com/AoMm9dGPeVkm4oYwLfKNvejnMD0EJteD89wCr2v27kDm4g2iSGilnoTsqiDohLHMIcp72gG0q22M5U0lEPaAlWXEIrocWDLhAXwdGl4PEao-lB07rHyKUzeaFEDDKXt_b7eRLjM2nIYMMZ7i-x8AM57wZLbW9qlnCRXqG2-WP11VNPVd82lLBfXGDdnPSkVzDJJUaJooRKLC5RQDCuvSLNRMyHNuJJSCEDVGxCgxcNKtD3XsTOoPkQ"
+      link: "https://www.zeraviso.com/dsr?cl=AvkUFfUdovW2XVQnXFuAzOzLkZqwTVLwGtHCf0GkOq_a0DDF5E_CpPbXpnAp9sEs1Rvk4wKvnCgKln9KEH1nvCwkG33YIXvkgGwLqOkRErXdN71uiBM6vPMBIEcmJM0euoha00A8-XIpDYqSzG2Uxri3RVmGLTOYmzdPO-9ogLV7NmDj1CkwT-5NtC18XvWvzZMZ_5fR96V-Y0OwCHYsstIhc41Wn-x74uuzapdqmyIqGwp0rNJ46K0Mb_e8DemTO1s83_q884dG"
     },
     "credit_good": {
       label: "Compare Offers for Good Credit",
-      link: "https://topiclisting.com/Atb9pM40PGeRJa5RTZvvjCuVOI2wrA4S0zQ7G6JowBwR9ysm009h1aSJwSskn_c1Du7zzg6TgmVZ4J2e5kzbdKK263eXoPbgEN-BqqUlQulgdJQN27b5A-qIhYSJkA--Wf3eGNfE-9mggEn3NvgqolN-maA9q297LKgkgmtaPLxxAXE5JZlbtLaTYZqlze4AUTsEHp7nLCK2TlU1lsb7AS8tvskd8fCjuxJixDpdpShWQD_oqD7Xc1blkUrPvKMkklwufHnEzA65-Cjy"
+      link: "https://www.zeraviso.com/dsr?cl=AmuEz890zoLQCnygDWMtZR4acHG5wNyieJ5sI2tlC6kuuyLoLzqcXoIkznVyK2KEZU8RNc65V9GSXXucODQw6Mbg_tYfkslEUcgL-sAJ2NMGAWavGLb4NOpyV8lSAJO_cTK-GLn6aYNeqmuZSSx84FTldUQRz11yjvvy_PGSLjr81OIWGHqYfl5iaWrbZ0R4bg-xDDDXDgVe6piCFguiRVNaf4HTH5zaAYUFzzHe36V_HcwX-UMY4hYhZiK-xmKDchtGjA-x7kNua73ioyk"
     },
     "credit_fair": {
       label: "See Loan Options for Fair Credit",
-      link: "https://topiclisting.com/AoIIaqhTcpPf3gqLuhLWqdBDJbcLV9UzoUmRcsswu_xPXl4PnvAJixOrnCmAIHPSc8Rs8iribg_XvXacd8J5H8JalOkDv5876By09mhLZHETstgPkop8UBiJ23hrA5qDdQBp6l53aJ2JHx3caW8UcStGX_PDb-2RERJ3-hKZJIchFFQj_LM76t08LNHXaXo0LnwvFeRyJ_YNawomxSpEXeUnnWeE6g6GAaeiaL0jpkX8GR9e_X6GKZ3l"
+      link: "https://www.zeraviso.com/dsr?cl=AqH1naAd55PDb7WzJs87IdO3-sFrrCZ2-B81tmNfsHkXH8RDV4kqOAjFmuJSVrhgKS8lGGYAX9AuMoQKZn4zB3O4yAaYI0KzNJ_KF4zgbSvlyAKyzezmErKiMnAMvF1BHDZTLBKdzQNZMH-2oYBEhTz5vSAtTcI9vft1waRohFgaMObdveLyfkZh-mE42UwTSrTYio2aJQ94CZk4B6TND4inZ4OFjHIjdvXPnMyamOdQULo2ZTF0O_R8QrgsBWar8mirOIlNiNE"
     },
     "credit_building": {
       label: "See Options for Low or Thin Credit",
-      link: "https://browseroverview.com/AjN2kqdWFs_u4gir7AgI3rApZ3-gxHGS6KMYHU7iJto7TPIh1-c3qWOo6BlsSzgmppSg8idVTurZUA2SETCJu5VlPc_uLVOtEQ3bxHeRNVMQiEG3-YfXwNTD8xgrx2DEg-2cGXbYBvILS_qA0Ye0n72lKdbfbK4Mb1knSewewFf-7kybCeL3GjGbtu2UfwmXpQpgleg8jBEuFdgKlRbrS54rJc9lLEdjnGmrnPqF8gKPtUP_DXep6zJr6okmPb4O3NjDLa_3RV1_Sw"
+      link: "https://www.zeraviso.com/dsr?cl=Al9NZsL8olOpRwULd_B4Re4EZtkirXIuQtTyULMnbWDjo6NFWGou5skWrYr5sHzgvfC8U9e5d1q0WmQtGNEKXWaG3s2wDdkrBYLeezNFKu-HtdO31S-ZZ_TgZQUSpgvYRWLivhVYEOiHXvBZIuzHqZLcWt31gjA62D4PnmmoHuxdU-dF_Axc0pnfutPaqJ67JRlqazcNknFR6vl81iHqlHHdfnitrU4ZAs8Cw-XIEQ3yPsZaP8oxxKdIr8eZKZSsjhentKeGooqEXiaRSgK-f46ufSFVktvx"
     },
     "general_small": {
       label: "Find Where to get a Small Personal Loan",
-      link: "https://topiclisting.com/AkBkm3gpDHDLnx3SkWJ9_eTmTBJT0waawtlcmiga-X5vD7cb53Vp5L8tOPJKK-HJz7wiEzDuBzDLYPTD1zbQtIk2MYuukvN4mzHsuVrNUI87muMcKAO5TJ-H8kIxYi2_8oE-bJgEzfHlrfvE8fq4PMZo7htZw-GVR6BIbeNMRooMg2hnXuLy_0Qkupu7GlJhztgzHWN-uMbz00j24hyU3S8zYBS09zEx5JAW90my7oI-nJE"
+      link: "https://www.zeraviso.com/dsr?cl=AsjPVNzY2s9pzXaI2oNo5zt8oy2Qp7BXgFxjxg6CGHC1vQ_k7ZwvvIcjRR0iDDPJ_TaWQFIU9e9hUhVbULGEgpD1p5eHdSuUeLw4LQQBMe48sN5zu1qGxAlgVQem95xtcTXX_j-AHdLawh93RGwyAgyZS7CrFKDYr0y34CnyOtgW7f3s62m_ue6YgT7gBzbe8-qLGqhEv91Fpx3TCCxfSbi-5p1I2mG0NbChxGrY9Mu6YInal5ZIHbDgmXLPxHQllw"
     },
     "general_apr": {
       label: "Learn to Spot the Real Cost of an Offer",
-      link: "https://topicregister.com/AsvAFZVmmbNgk20XqJQo9SVb9LvCIErHGXvAv6Lm6a3kxATLEr1WFv0svEtys-CJzLKMGqiRMakhB4BG437NW-ZSs8d5745_8uUmiyl_GXWk8b-EAKBGvms275vnTB1KcWwmjlxwawvw8_J60sC6O78DYA_Ly0PzUrJ_Km-rFZmCjSQWYfY-pPmIs03NyAwRwu-U9QDI8Cl9c65nfCtsMBZ6"
+      link: "https://www.zeraviso.com/dsr?cl=AqBOJIZpUPeT9aTOpyl4bn68mz-BEuqIqdMwojooXlZ6lUYa8MjEIgG5eNOIsQFtTSBJZjN89Sh1jRq1LWNnsFy6lQGzzchFZeV9crH5zSBhiXTU4Gnt0DPjbSIVy0w3W42t49dvFKUz7d7YDgLZQbfkNojyKviqgzM_ifKrCTy55pYJLFNMoyJ16WAsgijHqhft7KQyWyvJ-Yiv_3JOXXvytTyR8YBDqBBxxctcLKE"
     }
   };
   var GENERAL = ["general_small", "general_apr"];
@@ -241,20 +243,24 @@
 
   function hasClick() { return !!heldPass().fbclid; }
 
+  // The one shape a Campaign Link may have: zeraviso.com's /dsr with a `cl`
+  // token and nothing else — no other host, no second parameter, no "#".
+  var LINK_RE = /^https:\/\/www\.zeraviso\.com\/dsr\?cl=[A-Za-z0-9_-]+$/;
+
   // The article's link plus the held identifiers and nothing else. No link at
-  // all without an fbclid, or for a link that is not a bare https URL.
+  // all without an fbclid, or for a link that is not a Campaign Link. The
+  // `cl` token is left exactly as it is: the identifiers follow it after "&".
   function articleHref(key) {
     var article = ARTICLES.hasOwnProperty(key) ? ARTICLES[key] : null;
     var held = heldPass();
     if (!article || !held.fbclid) return "";
     var link = article.link;
-    if (typeof link !== "string" || link.indexOf("https://") !== 0 ||
-        link.indexOf("?") >= 0 || link.indexOf("#") >= 0) return "";
+    if (typeof link !== "string" || !LINK_RE.test(link)) return "";
     var query = new URLSearchParams();
     PASS_ORDER.forEach(function (k) {
       if (held[k]) query.append(k, held[k]);
     });
-    return link + "?" + query.toString();
+    return link + "&" + query.toString();
   }
 
   // --- network: fire and forget --------------------------------------------

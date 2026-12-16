@@ -141,8 +141,7 @@ def hrefs(page):
 def main():
     server = rsoc.Server(("127.0.0.1", PORT), rsoc.Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    tail = "?fbclid=%s&ad_id=%s&asid=%s" % (rsoc.FBCLID, rsoc.AD_ID,
-                                             rsoc.ASID)
+    tail = rsoc.TAIL
 
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=rsoc.CHROME)
@@ -283,11 +282,11 @@ def main():
               not [v for v in ("500", "employed", "2000_3000", "TX", "Texas")
                    if v in params], params)
         check("nothing of the article link beyond its key",
-              "http" not in flat and "openresourcelist" not in flat)
+              "http" not in flat and "zeraviso" not in flat)
         check("no script error, and nothing off the machine but Meta's "
               "script and the two article tabs",
               not seen["errors"]
-              and sorted(set(u.split("?")[0] for u in seen["off"]))
+              and sorted(set(u.split("&")[0] for u in seen["off"]))
               == sorted({META, ARTICLES[key]["link"],
                          ARTICLES[other]["link"]}),
               [seen["errors"], [u[:60] for u in seen["off"]]])
